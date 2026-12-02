@@ -8,7 +8,8 @@ export const BOTTLE_LABELS = [
   { id: 'amber-ale', name: 'אמבר אייל', en: 'Amber Ale' },
   { id: 'bavarian-wheat', name: 'בירת חיטה בווארית', en: 'Bavarian Wheat Beer' },
   { id: 'wheat-mint', name: 'בירת חיטה ונענע', en: 'Wheat & Mint' },
-  { id: 'belgian-blond', name: 'בלונד אייל בלגי', en: 'Belgian Blond Ale' },
+  { id: 'belgian-blond', name: 'בלונד אייל בלגי', en: 'Belgian Blond Ale',
+    print: [{ side: 'front', size: '7×6 ס״מ', file: 'belgian-blond-front-7x6cm.pdf' }, { side: 'back', size: '10×8 ס״מ', file: 'belgian-blond-back-10x8cm.pdf' }] },
   { id: 'american-ipa', name: 'אמריקן IPA', en: 'American IPA' },
   { id: 'double-neipa', name: 'דאבל ניפה', en: 'Double NEIPA' },
   { id: 'apple-cider', name: 'סיידר תפוחים', en: 'Apple Cider' },
@@ -82,7 +83,9 @@ export function mountCarousel(root, signal) {
       dlg.querySelector('h2').textContent = it.name;
       dlg.querySelector('.label-dialog-body').innerHTML = ['front', 'back'].map((s) =>
         `<figure><img src="${labelSrc(it.id, s)}" alt="תווית ${esc(it.name)} — צד ${s === 'front' ? 'קדמי' : 'אחורי'}"><figcaption>${s === 'front' ? 'צד קדמי' : 'צד אחורי'}</figcaption></figure>`).join('');
-      dlg.querySelector('.label-dialog-link').innerHTML = it.recipe ? `<a class="btn gold" href="#/recipe/${esc(it.id)}">למתכון ולמדידות</a>` : '<span class="small muted">המתכון עוד לא נוסף לאתר.</span>';
+      // קובצי הדפסה (PDF) — רק לתוויות שיש להן קובץ מהבעלים (1.5.10)
+      const prints = (it.print || []).map((p) => `<a class="btn sec sm" href="assets/labels/print/${esc(p.file)}" download aria-label="הורדת קובץ PDF להדפסה, צד ${p.side === 'front' ? 'קדמי' : 'אחורי'}, ${esc(p.size)}">PDF להדפסה · ${p.side === 'front' ? 'קדמי' : 'אחורי'} <bdi dir="ltr">${esc(p.size.replace(" ס״מ", ""))}</bdi> ס״מ</a>`).join(' ');
+      dlg.querySelector('.label-dialog-link').innerHTML = (it.recipe ? `<a class="btn gold" href="#/recipe/${esc(it.id)}">למתכון ולמדידות</a>` : '<span class="small muted">המתכון עוד לא נוסף לאתר.</span>') + (prints ? ` ${prints}` : '');
       dlg.showModal();
     }, { signal });
     if (dlg) {

@@ -549,6 +549,7 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .label-dialog-body img{width:100%;height:auto;max-height:70vh;object-fit:contain}
 .label-dialog-body figcaption{font-size:var(--fs-sm);color:var(--text-2);margin-top:var(--space-1)}
 @media (max-width:520px){.label-dialog{padding:var(--space-3)}.label-dialog-body{gap:var(--space-2)}}
+.label-dialog-link{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0 0}
 
 /* 1.5.5: מה מקבלים בסדנה + שאלות נפוצות */
 .ws-included{margin-top:var(--space-6)}
