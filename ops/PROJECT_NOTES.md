@@ -19,8 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **In repo, waiting for upload:** 1.5.10 (2.12.2026). Print PDFs for the Belgian Blond labels (`assets/labels/print/`), with download buttons in the label dialog.
-- **Live:** 1.5.9 (deploy 6b0fe0c, 2.12.2026). All 116 SHELL files return 200 and match the repo; the service worker installs.
+- **Live:** 1.5.10 (2.12.2026). Print PDFs for the Belgian Blond labels (`assets/labels/print/`), with download buttons in the label dialog.
+- 1.5.9 (deploy 6b0fe0c, 2.12.2026). All 116 SHELL files return 200 and match the repo; the service worker installs.
   - 1.5.9 restored `crops/IMG_1051.jpg`. Without it, 1.5.8's service worker never installed, so there was no offline mode.
   - 1.5.8 was built on 1.5.5, plus the 1.5.6 fix, the 1.5.7 IPA content applied again from its notes, and two fixes from 2.12.
   - The 1.5.6 and 1.5.7 zips were never uploaded.
