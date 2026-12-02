@@ -1,8 +1,9 @@
-import { esc, download } from '../util.js';
-import { allRecipes, shownPhotos, recipe, measurements, meta, stability } from '../data.js';
+import { download } from '../util.js';
+import { allRecipes, recipe, measurements, meta, stability } from '../data.js';
 import { recipeCard } from '../components.js';
 import { get } from '../store.js';
 import { reminders, homeCard, mount as mountReminders } from '../features/reminders.js';
+import { lineupHTML, mountLineup } from '../features/lineup.js';
 
 // אצוות בתסיסה שצריך למדוד: סדנאות של המדריך (עם מדידות, בלי תאריך ביקבוק, לא יציבות),
 // ומתכונים שהמדריך מוסיף להם מדידות במצב מדריך ועדיין לא בוקבקו.
@@ -41,7 +42,6 @@ const CATS = [
 const MUG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h10v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 10h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M5 8c0-2 1.5-3.5 3.5-3.5.6-1 1.7-1.5 2.8-1.5 1.8 0 3.2 1.4 3.7 3"/><path d="M8.5 12v5M11.5 12v5"/></svg>';
 
 export function home() {
-  const labels = shownPhotos().filter((p) => p.kind === 'label').slice(0, 4);
   const s = get().session;
   lastDue = dueList();
   return `${homeCard(lastDue)}
@@ -66,6 +66,8 @@ export function home() {
     <p class="small muted">התמונות בדף הבית הן תמונות אווירה להמחשה. הצילומים מהבישולים של Marocco's מופיעים במתכונים ובציוד. בסיידר אין השריה ואין רתיחה עם כשות: מכינים תירוש מרכז פרי, מים וסוכר.</p>
   </section>
 
+  ${lineupHTML()}
+
   <section class="cats" aria-label="קטגוריות">${CATS.map(([k, t, sub, href]) => `<a class="cat" href="${href}">
     <span class="cat-img"><img src="assets/photos/ui/cat-${k}.jpg" alt="" loading="lazy" width="360" height="108"></span>
     <span class="cat-txt"><b>${t}</b><small>${sub}</small></span><span class="cat-arrow" aria-hidden="true">‹</span></a>`).join('')}</section>
@@ -73,9 +75,7 @@ export function home() {
   <section style="margin:30px 0">
     <div class="spread"><h2 class="sec-title">המתכונים שלנו</h2><a href="#/recipes">לכל המתכונים ←</a></div>
     <div class="grid">${allRecipes().map((r) => recipeCard(r)).join('')}</div>
-  </section>
-
-  ${labels.length ? `<section class="panel labels-sec"><h2>התוויות של Marocco's</h2><div class="labels-row">${labels.map((p) => `<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy">`).join('')}</div><p class="small muted">עיצובי התוויות, מתוך צילומי מסך.</p></section>` : ''}`;
+  </section>`;
 }
 
-export function mount(root, _p, signal) { mountReminders(root, lastDue, download, signal); }
+export function mount(root, _p, signal) { mountReminders(root, lastDue, download, signal); mountLineup(root, signal); }
