@@ -19,9 +19,9 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **Live:** 1.5.5 (deploy 6b098fe, 27.11.2026).
-- **In repo, waiting for upload:** 1.5.8 (2.12.2026).
-  - Built on the live 1.5.5, plus the 1.5.6 fix, the 1.5.7 IPA content applied again from its notes, and two fixes from 2.12.
+- **Live:** 1.5.8 (deploy 6b0fddd, 2.12.2026). Its service worker never installs: `crops/IMG_1051.jpg` is missing, so `cache.addAll` fails and there is no offline mode.
+- **In repo, waiting for upload:** 1.5.9 (2.12.2026). Restores `crops/IMG_1051.jpg`, so the service worker installs again.
+  - 1.5.8 was built on the live 1.5.5, plus the 1.5.6 fix, the 1.5.7 IPA content applied again from its notes, and two fixes from 2.12.
   - The 1.5.6 and 1.5.7 zips were never uploaded.
 
 ## Open items
