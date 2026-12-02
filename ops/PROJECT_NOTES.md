@@ -1,0 +1,50 @@
+# Marocco's Beer: project notes
+
+## Background
+- Marocco's Beer is a static PWA in Hebrew (RTL) for home-brewing beer and cider workshops. There is no build step.
+- Site: https://maroccobeer.netlify.app. Netlify site `maroccobeer`, id `7496a2dc-a612-4019-b2d5-5adc5c01ee5b`.
+- Cloud features (accounts, events, journal) use Supabase (`js/backend/config.js`). The rest of the site works without it.
+- The owner is not a programmer. Write reports and explanations in plain, short Hebrew.
+
+## Repo layout
+- `site/`: the full site, exactly as uploaded to Netlify. `site/netlify.toml` holds the security headers.
+- `ops/`: instructions for the daily check, plus these notes.
+- `reports/`: daily check reports (`YYYY-MM-DD.md`).
+- Release notes for every version also live in the claude.ai project "סדנת בירה" (`claude/release-*-notes.md`).
+
+## Deploying
+- Netlify is **not** linked to this repo. Deploys are a manual drag-and-drop of a zip of `site/` (Netlify > Deploys).
+- Claude's direct deploy (`npx @netlify/mcp --proxy-path`) is blocked by the permission classifier, so the owner uploads the zip.
+- After each upload, check that the live `sw.js` has the new `VERSION`.
+- If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
+
+## Versions
+- **Live:** 1.5.5 (deploy 6b098fe, 27.11.2026).
+- **In repo, waiting for upload:** 1.5.8 (2.12.2026).
+  - Built on the live 1.5.5, plus the 1.5.6 fix, the 1.5.7 IPA content applied again from its notes, and two fixes from 2.12.
+  - The 1.5.6 and 1.5.7 zips were never uploaded.
+
+## Open items
+- `photo_findings.json`: 21 findings waiting for the instructor's decision. Never approve them automatically.
+- american-ipa:
+  - The measured OG 1.040 is far below the kit's 1.080 and needs to be checked.
+  - The label says 6.6% while the kit says ~8%.
+  - The kit gives no priming amount.
+- The brew-day photos IPA_20261201_1 and IPA_20261201_2 were lost with the 1.5.7 zip. They can be added again if the owner sends them.
+- The owner's folder: the file `תוויות/American_IPA_Back.png` actually contains the Amber Ale back label. The site's label is fine.
+- double-neipa has labels (in the carousel) but no recipe yet.
+
+## Already fixed or ruled out (do not report again)
+- 27.11: the "bug" in restoring a backup turned out not to exist.
+- 29.11: "כ-0 שעות" on the event card is not a bug. The schema sets duration_min NOT NULL DEFAULT 180, CHECK 30–720.
+- Calculator showing "הזינו" above 60 participants: fixed in 1.5.8.
+- stability() saying "ירדה" for a rising reading: fixed in 1.5.8.
+- The ERR_TUNNEL errors in headless tests come from Supabase being blocked in the sandbox. They are not a site bug.
+
+## Upgrade ideas (not built yet, by value)
+1. A "My beer" page for each participant after the workshop, with measurement and bottling reminders.
+2. A QR code on the label or printout that opens the recipe page.
+3. A gift voucher for a workshop.
+4. A personal bottle label generator.
+5. An accessibility statement.
+6. Real testimonials. Use only real ones the owner provides.

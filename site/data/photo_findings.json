@@ -1,0 +1,312 @@
+{
+  "_note": "ממצאים שזוהו בקריאה ידנית של צילומי המסך ואינם חלק מ-recipes.json, או סותרים אותו. שום ממצא כאן אינו גובר על recipes.json. כל פריט מסומן 'דורש אישור' עד שהמדריך מאשר או דוחה אותו בממשק המדריך.",
+  "findings": [
+    {
+      "id": "f-cherry-conc",
+      "recipe": "cherry-cider",
+      "field": "רכז דובדבנים",
+      "kind": "conflict",
+      "options": [
+        "2.4 ליטר",
+        "3 ליטר"
+      ],
+      "source": "IMG_1015 (2.4 ליטר); תיעוד אחר (3 ליטר)",
+      "text": "סתירה בכמות רכז הדובדבנים."
+    },
+    {
+      "id": "f-blond-date",
+      "recipe": "belgian-blond",
+      "field": "תאריך מדידה שלישית",
+      "kind": "conflict",
+      "options": [
+        "2.11.2026",
+        "2.10.2026"
+      ],
+      "source": "IMG_1011",
+      "text": "בצילום כתוב 2.10.2026, אך לפי הרצף כנראה 2.11.2026."
+    },
+    {
+      "id": "f-blond-extra",
+      "recipe": "belgian-blond",
+      "field": "רכיבים נוספים ברשימה בצילום",
+      "kind": "unverified",
+      "options": [
+        "600 גרם פילסנר",
+        "200 גרם לתת בהיר (כתוב 'מחבנן בהיר')"
+      ],
+      "source": "IMG_1008",
+      "text": "ברשימת הרכיבים בצילום מופיעים שני פריטים שאינם ב-recipes.json. הכתיב אינו ברור.",
+      "all": true
+    },
+    {
+      "id": "f-blond-process",
+      "recipe": "belgian-blond",
+      "field": "תהליך",
+      "kind": "unverified",
+      "options": [
+        "השריית גרעינים 45 דק' ב-67°C; לאחר רתיחה: אבקת לתת וחצי מהרכז הנוזלי, כשות Magnum; אחרי כחצי שעה, ב-10 הדקות האחרונות: שאר הרכז הנוזלי; ב-5 הדקות האחרונות: כשות Saaz; קירור והוספת שמרים"
+      ],
+      "source": "IMG_1011",
+      "text": "תיאור תהליך מתוך הפתק. אורך הרתיחה הכולל לא נכתב במפורש."
+    },
+    {
+      "id": "f-mango-date",
+      "recipe": "mango-cider",
+      "field": "תאריך מדידה שנייה",
+      "kind": "conflict",
+      "options": [
+        "29.10.2026",
+        "39.10.2026 (כפי שנכתב)"
+      ],
+      "source": "IMG_1014",
+      "text": "התאריך שבצילום אינו תקין והומר ל-29.10 לפי ההקשר."
+    },
+    {
+      "id": "f-mango-sugar",
+      "recipe": "mango-cider",
+      "field": "סוכר",
+      "kind": "unverified",
+      "options": [
+        "כ-1 קילו"
+      ],
+      "source": "תיעוד שיחה",
+      "text": "כמות הסוכר לא מופיעה בבירור בצילום."
+    },
+    {
+      "id": "f-wheatmint-ready",
+      "recipe": "wheat-mint",
+      "field": "מוכנה לשתייה",
+      "kind": "unverified",
+      "options": [
+        "1.7.2026"
+      ],
+      "source": "IMG_1027",
+      "text": "לפי הפתק הבירה מוכנה לשתייה אחרי הגזה ב-1.7.26."
+    },
+    {
+      "id": "f-amber-ingr",
+      "recipe": "amber-ale",
+      "field": "רכיבים",
+      "kind": "unverified",
+      "options": [
+        "500 גרם אבקת לתת מדיום",
+        "3 ליטר לתת נוזלי",
+        "60 גרם כשות (זן לא צוין)",
+        "שקית שמרים '05' (כנראה S-05; לאמת)",
+        "150 גרם דקסטרוז"
+      ],
+      "source": "IMG_1049",
+      "text": "בצילום מופיעה רשימת רכיבים, ובקובץ המתכונים היא חסרה.",
+      "all": true
+    },
+    {
+      "id": "f-amber-volume",
+      "recipe": "amber-ale",
+      "field": "נפח",
+      "kind": "conflict",
+      "options": [
+        "23 ליטר (IMG_1050)",
+        "22 ליטר (recipes.json, לחישוב הסוכר)"
+      ],
+      "source": "IMG_1050",
+      "text": "סתירה בנפח האצווה."
+    },
+    {
+      "id": "f-amber-meas",
+      "recipe": "amber-ale",
+      "field": "מדידות ותזמון",
+      "kind": "conflict",
+      "options": [
+        "לפי הצילום: OG 1.050; אחרי 7 ימים 1.020; אחרי 10 ימים 1.010; ביקבוק אחרי 14 ימים",
+        "לפי recipes.json: OG ב-18.5, 1.010 ב-21.5, ביקבוק ב-24.5"
+      ],
+      "source": "IMG_1050, IMG_1051",
+      "text": "הצילום מתאר רצף ארוך בהרבה מהתאריכים שבקובץ."
+    },
+    {
+      "id": "f-amber-priming",
+      "recipe": "amber-ale",
+      "field": "סוכר לביקבוק",
+      "kind": "conflict",
+      "options": [
+        "6.8 גרם דקסטרוז לליטר (IMG_1051)",
+        "150 גרם ל-22 ליטר (recipes.json)"
+      ],
+      "source": "IMG_1051",
+      "text": "שני ניסוחים שונים; 6.8×22 = 149.6 גרם, אך 6.8×23 = 156.4 גרם."
+    },
+    {
+      "id": "f-amber-bottles",
+      "recipe": "amber-ale",
+      "field": "בקבוקים",
+      "kind": "unverified",
+      "options": [
+        "60 בקבוקים של 330 מ\"ל"
+      ],
+      "source": "IMG_1052",
+      "text": "מספר הבקבוקים מופיע בפתק."
+    },
+    {
+      "id": "f-bav-ingr",
+      "recipe": "bavarian-wheat",
+      "field": "רכיבים",
+      "kind": "unverified",
+      "options": [
+        "500 גרם חיטה",
+        "500 גרם פילסנר — השריה חצי שעה ב-68°C",
+        "3 ליטר רכז לתת פילסנר — חצי בתחילת הבישול וחצי בסוף",
+        "כשות: 15 גרם בהתחלה ו-15 גרם ב-5 הדקות האחרונות",
+        "שמרי Munich Classic",
+        "150 גרם דקסטרוז"
+      ],
+      "source": "IMG_1041",
+      "text": "בצילום מופיעה רשימת רכיבים, ובקובץ המתכונים היא חסרה.",
+      "all": true
+    },
+    {
+      "id": "f-bav-og-date",
+      "recipe": "bavarian-wheat",
+      "field": "תאריך הכנה / OG",
+      "kind": "conflict",
+      "options": [
+        "25.5.2026 (IMG_1041)",
+        "28.5.2026 (recipes.json)"
+      ],
+      "source": "IMG_1041",
+      "text": "סתירה בתאריך ההכנה."
+    },
+    {
+      "id": "f-bav-meas",
+      "recipe": "bavarian-wheat",
+      "field": "מדידות ביניים",
+      "kind": "unverified",
+      "options": [
+        "31.5.2026: 1.011",
+        "2.6.2026: 1.010"
+      ],
+      "source": "IMG_1041",
+      "text": "מדידה נוספת שאינה בקובץ.",
+      "all": true
+    },
+    {
+      "id": "f-bav-priming",
+      "recipe": "bavarian-wheat",
+      "field": "דקסטרוז לביקבוק",
+      "kind": "conflict",
+      "options": [
+        "150 גרם (IMG_1041)",
+        "140 גרם (recipes.json)"
+      ],
+      "source": "IMG_1041",
+      "text": "סתירה בכמות הדקסטרוז."
+    },
+    {
+      "id": "f-bav-ready",
+      "recipe": "bavarian-wheat",
+      "field": "מוכנה לשתייה",
+      "kind": "unverified",
+      "options": [
+        "19.6.2026"
+      ],
+      "source": "IMG_1045",
+      "text": "לפי הפתק הבירה תהיה מוגזת ומוכנה ב-19.6.26."
+    },
+    {
+      "id": "f-apple-recipe",
+      "recipe": "apple-cider",
+      "field": "מתכון שלם",
+      "kind": "unverified",
+      "options": [
+        "מתכון סיידר תפוחים מתועד בצילומים ואינו ב-recipes.json"
+      ],
+      "source": "IMG_1028–IMG_1033",
+      "text": "יש לאשר אם להכליל אותו בספריית המתכונים הרשמית."
+    },
+    {
+      "id": "f-apple-label",
+      "recipe": "apple-cider",
+      "field": "אחוז אלכוהול בתווית",
+      "kind": "conflict",
+      "options": [
+        "4.5% (IMG_1035)",
+        "9.2% (IMG_1037)"
+      ],
+      "source": "IMG_1035, IMG_1037",
+      "text": "שתי גרסאות תווית עם ערכים שונים. לפי המדידות: (1.070−1.000)×131.25 ≈ 9.2%."
+    },
+    {
+      "id": "f-wb06",
+      "recipe": null,
+      "field": "הערת שמרים",
+      "kind": "unverified",
+      "options": [
+        "שמרי SafAle WB-06 לבירה ולסיידר בטעם מתוק"
+      ],
+      "source": "IMG_1046",
+      "text": "הערה כללית מהפתק."
+    },
+    {
+      "id": "f-bottles-count",
+      "recipe": null,
+      "field": "מלאי בקבוקים",
+      "kind": "conflict",
+      "options": [
+        "222 מלאים ו-30 ריקים",
+        "30 מלאים ו-222 ריקים"
+      ],
+      "source": "IMG_1019",
+      "text": "הניסוח ברשימת הציוד אינו חד-משמעי."
+    }
+  ],
+  "draftRecipes": [
+    {
+      "id": "apple-cider",
+      "name": "סיידר תפוחים",
+      "type": "cider",
+      "draft": true,
+      "ingredients": [
+        {
+          "name": "רכז תפוחים ללא סוכר וחומרים משמרים",
+          "quantity": "3 ליטר"
+        },
+        {
+          "name": "סוכר לבן מומס",
+          "quantity": "1.5 קילו"
+        },
+        {
+          "name": "שמרי SafAle WB-06",
+          "quantity": "לפי הוראות היצרן"
+        }
+      ],
+      "measurements": [
+        {
+          "date": "2026-06-05",
+          "sg": 1.07,
+          "type": "OG"
+        },
+        {
+          "date": "2026-06-07",
+          "sg": 1.06
+        },
+        {
+          "date": "2026-06-09",
+          "sg": 1.03
+        },
+        {
+          "date": "2026-06-11",
+          "sg": 1.02
+        },
+        {
+          "date": "2026-06-13",
+          "sg": 1.004
+        },
+        {
+          "date": "2026-06-15",
+          "sg": 1.0
+        }
+      ],
+      "bottling_date": "2026-06-17",
+      "notes": "מתכון מתוך הצילומים (IMG_1028–IMG_1033), טרם אושר. בפתק נכתב שהמדידה נשארה יציבה 3 ימים לפני הביקבוק, אך רק המדידה של 15.6 מתועדת בערך 1.000. נפח המים לא צוין. מוכן לשתייה לפי הפתק: 30.6.26."
+    }
+  ]
+}

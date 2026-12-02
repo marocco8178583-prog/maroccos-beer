@@ -1,0 +1,81 @@
+import { esc, download } from '../util.js';
+import { allRecipes, shownPhotos, recipe, measurements, meta, stability } from '../data.js';
+import { recipeCard } from '../components.js';
+import { get } from '../store.js';
+import { reminders, homeCard, mount as mountReminders } from '../features/reminders.js';
+
+// אצוות בתסיסה שצריך למדוד: סדנאות של המדריך (עם מדידות, בלי תאריך ביקבוק, לא יציבות),
+// ומתכונים שהמדריך מוסיף להם מדידות במצב מדריך ועדיין לא בוקבקו.
+export function dueList() {
+  const s = get();
+  const interval = Number.isFinite(s.settings.stableDays) ? s.settings.stableDays : 2;
+  const items = [
+    ...s.workshops.map((w) => ({ id: 'ws-' + w.id, name: w.name || recipe(w.recipeId)?.name || 'סדנה', href: `#/admin/workshops/${w.id}`, ms: w.measurements || [], bottled: !!w.bottlingDate })),
+    ...allRecipes().filter((r) => (meta(r.id).extraMeasurements || []).length).map((r) => ({ id: 'r-' + r.id, name: r.name, href: `#/recipe/${r.id}`, ms: measurements(r), bottled: !!r.bottling_date }))
+  ];
+  return reminders(items, {
+    measurements: (x) => x.ms,
+    isActive: (x) => !x.bottled && x.ms.length > 0 && stability(x.ms).status !== 'stable',
+    name: (x) => x.name, id: (x) => x.id, href: (x) => x.href, intervalDays: interval
+  });
+}
+let lastDue = [];
+
+// שלבי ההכנה בדף הבית. הקישור מוביל לשלב המתאים בסדנה המודרכת.
+const STAGES = [
+  ['1-plan', 'הכנה ותכנון', 'מתכון, ציוד וחומרי גלם', 0],
+  ['2-mash', 'השריה', 'מיצוי סוכרים וטעם מהגרעינים', 3],
+  ['3-boil', 'בישול', 'הוספת כשות, מרירות וארומה', 3],
+  ['4-cool', 'קירור', 'הורדת הטמפרטורה לתסיסה', 4],
+  ['5-ferment', 'תסיסה', 'הפיכת הסוכרים לאלכוהול', 5],
+  ['6-bottle', 'ביקבוק', 'מילוי, סגירה והתבגרות', 6],
+  ['7-carbonate', 'הגזה', 'יצירת בועות טבעיות בבקבוק', 6],
+  ['8-cheers', 'לחיים!', 'טועמים, נהנים וחוגגים', 7]
+];
+const CATS = [
+  ['recipes', 'מתכונים', 'מתכונים מנוסים ומוצלחים', '#/recipes'],
+  ['ingredients', 'חומרי גלם', 'לתת, כשות, שמרים ותוספים', '#/ingredients'],
+  ['equipment', 'ציוד', 'כל מה שצריך למבשלה ביתית', '#/equipment'],
+  ['flavors', 'טעמים מיוחדים', 'תוספות וגרסאות יצירתיות', '#/flavors']
+];
+const MUG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h10v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 10h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M5 8c0-2 1.5-3.5 3.5-3.5.6-1 1.7-1.5 2.8-1.5 1.8 0 3.2 1.4 3.7 3"/><path d="M8.5 12v5M11.5 12v5"/></svg>';
+
+export function home() {
+  const labels = shownPhotos().filter((p) => p.kind === 'label').slice(0, 4);
+  const s = get().session;
+  lastDue = dueList();
+  return `${homeCard(lastDue)}
+  <section class="hero hero-v2">
+    <div class="hero-text">
+      <h1>ברוכים הבאים <span class="nw">ל-<em>Marocco's Beer</em></span><span>סדנאות להכנת בירה ביתית</span></h1>
+      <div class="divider" aria-hidden="true"><i></i><b>🌾</b><i></i></div>
+      <p>חוויה מעשית, טעימה ומעשירה — מחומרי הגלם הטבעיים ועד לבירה שלכם בבקבוק.</p>
+      <div class="row hero-cta">
+        <a class="btn gold big" href="#/workshop">${s.step > 0 || s.recipeId ? 'המשך הסדנה' : 'לתחילת הסדנה'} <span aria-hidden="true">◀</span></a>
+        <a class="hero-link" href="#/recipes">לספריית המתכונים</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="assets/photos/ui/hero.jpg" alt="כוס בירה של Marocco's עם קצף, לצד כשות, גרעיני לתת ודוודי בישול" width="820" height="336" fetchpriority="high"></div>
+  </section>
+
+  <section class="stages-sec" aria-labelledby="stagesH">
+    <h2 id="stagesH" class="sec-title">${MUG} שלבי הכנת הבירה</h2>
+    <ol class="stages">${STAGES.map(([img, t, sub, step], i) => `<li><a href="#/workshop/${step}" class="stage">
+      <span class="stage-img"><img src="assets/photos/ui/stage-${img}.jpg" alt="" loading="lazy" width="190" height="128"></span>
+      <span class="stage-num" aria-hidden="true">${i + 1}</span><b>${t}</b><small>${sub}</small></a></li>`).join('')}</ol>
+    <p class="small muted">התמונות בדף הבית הן תמונות אווירה להמחשה. הצילומים מהבישולים של Marocco's מופיעים במתכונים ובציוד. בסיידר אין השריה ואין רתיחה עם כשות: מכינים תירוש מרכז פרי, מים וסוכר.</p>
+  </section>
+
+  <section class="cats" aria-label="קטגוריות">${CATS.map(([k, t, sub, href]) => `<a class="cat" href="${href}">
+    <span class="cat-img"><img src="assets/photos/ui/cat-${k}.jpg" alt="" loading="lazy" width="360" height="108"></span>
+    <span class="cat-txt"><b>${t}</b><small>${sub}</small></span><span class="cat-arrow" aria-hidden="true">‹</span></a>`).join('')}</section>
+
+  <section style="margin:30px 0">
+    <div class="spread"><h2 class="sec-title">המתכונים שלנו</h2><a href="#/recipes">לכל המתכונים ←</a></div>
+    <div class="grid">${allRecipes().map((r) => recipeCard(r)).join('')}</div>
+  </section>
+
+  ${labels.length ? `<section class="panel labels-sec"><h2>התוויות של Marocco's</h2><div class="labels-row">${labels.map((p) => `<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy">`).join('')}</div><p class="small muted">עיצובי התוויות, מתוך צילומי מסך.</p></section>` : ''}`;
+}
+
+export function mount(root, _p, signal) { mountReminders(root, lastDue, download, signal); }
