@@ -4,6 +4,7 @@ import { recipeCard } from '../components.js';
 import { get } from '../store.js';
 import { reminders, homeCard, mount as mountReminders } from '../features/reminders.js';
 import { lineupHTML, mountLineup } from '../features/lineup.js';
+import { myDueItem } from './mybeer.js';
 
 // אצוות בתסיסה שצריך למדוד: סדנאות של המדריך (עם מדידות, בלי תאריך ביקבוק, לא יציבות),
 // ומתכונים שהמדריך מוסיף להם מדידות במצב מדריך ועדיין לא בוקבקו.
@@ -12,7 +13,8 @@ export function dueList() {
   const interval = Number.isFinite(s.settings.stableDays) ? s.settings.stableDays : 2;
   const items = [
     ...s.workshops.map((w) => ({ id: 'ws-' + w.id, name: w.name || recipe(w.recipeId)?.name || 'סדנה', href: `#/admin/workshops/${w.id}`, ms: w.measurements || [], bottled: !!w.bottlingDate })),
-    ...allRecipes().filter((r) => (meta(r.id).extraMeasurements || []).length).map((r) => ({ id: 'r-' + r.id, name: r.name, href: `#/recipe/${r.id}`, ms: measurements(r), bottled: !!r.bottling_date }))
+    ...allRecipes().filter((r) => (meta(r.id).extraMeasurements || []).length).map((r) => ({ id: 'r-' + r.id, name: r.name, href: `#/recipe/${r.id}`, ms: measurements(r), bottled: !!r.bottling_date })),
+    ...[myDueItem()].filter(Boolean)
   ];
   return reminders(items, {
     measurements: (x) => x.ms,
@@ -52,6 +54,7 @@ export function home() {
       <p>חוויה מעשית, טעימה ומעשירה — מחומרי הגלם הטבעיים ועד לבירה שלכם בבקבוק.</p>
       <div class="row hero-cta">
         <a class="btn gold big" href="#/workshop">${s.step > 0 || s.recipeId ? 'המשך הסדנה' : 'לתחילת הסדנה'} <span aria-hidden="true">◀</span></a>
+        ${s.recipeId || (s.measurements || []).length || s.workshopId ? '<a class="btn sec big" href="#/my-beer">🍺 הבירה שלי</a>' : ''}
         <a class="hero-link" href="#/recipes">לספריית המתכונים</a>
       </div>
     </div>

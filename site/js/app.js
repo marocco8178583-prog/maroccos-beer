@@ -23,12 +23,15 @@ import * as events from './views/events.js';
 import * as journal from './views/journal.js';
 import * as manage from './views/manage.js';
 import * as legal from './views/legal.js';
+import * as mybeer from './views/mybeer.js';
 import { faqPage } from './features/workshop-info.js';
 import * as api from './backend/supa.js';
 
 const ROUTES = {
   '': { nav: 'home', title: 'בית', render: home.home, mount: home.mount },
   workshop: { nav: 'workshop', title: 'סדנה', render: workshop.render, mount: workshop.mount },
+  // 1.6.0: עמוד אישי למשתתף אחרי הסדנה
+  'my-beer': { nav: 'mybeer', title: 'הבירה שלי', render: mybeer.render, mount: mybeer.mount },
   recipes: { nav: 'recipes', title: 'מתכונים', render: recipes.list, mount: recipes.mountList },
   recipe: { nav: 'recipes', title: 'מתכון', render: recipes.detail, mount: recipes.mountDetail },
   equipment: { nav: 'equipment', title: 'ציוד', render: equipment.render, mount: equipment.mount },

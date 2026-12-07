@@ -153,7 +153,7 @@ const steps = [
     <label class="btn sec" for="upl" style="cursor:pointer">📷 הוספת תמונה</label><input id="upl" type="file" accept="image/*" multiple class="sr-only">
     <div id="myPhotos">${galleryHTML(ups.map((u) => ({ src: '', upload: u.id, alt: u.alt || u.name })), { empty: 'עוד לא נוספו תמונות.' })}</div>
     <h3>הערות</h3><textarea id="notes" aria-label="הערות אישיות">${esc(S().notes || '')}</textarea>
-    <div class="row" style="margin-top:12px"><button class="btn sec" type="button" data-print="">🖨️ הדפסת סיכום</button>${r ? `<a class="btn sec" href="#/recipe/${r.id}">למתכון</a>` : ''}</div>`;
+    <div class="row" style="margin-top:12px"><a class="btn gold" href="#/my-beer">🍺 הבירה שלי — מעקב אחרי הסדנה</a><button class="btn sec" type="button" data-print="">🖨️ הדפסת סיכום</button>${r ? `<a class="btn sec" href="#/recipe/${r.id}">למתכון</a>` : ''}</div>`;
   }
 ];
 

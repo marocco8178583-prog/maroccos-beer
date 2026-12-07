@@ -602,3 +602,19 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
   .beer-card:hover{transform:none}
   .lineup-filter .chip-btn{min-height:40px;padding:0 var(--space-3)}
 }
+
+/* "הבירה שלי" (1.6.0) */
+.mb-head{display:flex;gap:var(--space-4,16px);align-items:center;margin-bottom:14px}
+.mb-label{width:96px;height:auto;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.mb-timeline{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0;margin:0 0 16px;counter-reset:none}
+.mb-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}
+.mb-step small{min-height:1.2em;color:var(--muted,#B8B2A7);font-size:.78rem}
+.mb-dot{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg-inset,#1a1a1a);border:2px solid var(--line);font-size:1.05rem}
+.mb-step.done .mb-dot{background:var(--ok);border-color:var(--ok);color:var(--on-accent)}
+.mb-step.now{border-color:var(--amber,#DE8F3C);box-shadow:0 0 0 2px color-mix(in srgb,var(--amber,#DE8F3C) 35%,transparent)}
+.mb-step.now .mb-dot{border-color:var(--amber,#DE8F3C)}
+.mb-step.next{opacity:.6}
+.mb-due{font-size:1.1rem;margin:6px 0 10px}
+.mb-due.mb-overdue b,.mb-due.mb-today b{color:var(--amber,#DE8F3C)}
+@media (max-width:560px){.mb-timeline{gap:3px}.mb-step{padding:8px 2px}.mb-step b{font-size:.8rem}.mb-dot{width:30px;height:30px;font-size:.9rem}.mb-label{width:72px}}
+@media print{.mb-step{border-color:#999}}
