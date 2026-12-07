@@ -229,11 +229,13 @@ function onClick(e) {
     return;
   }
   const p = e.target.closest('[data-pick]');
-  if (p) { update((s) => { s.session.recipeId = p.dataset.pick; }); window.dispatchEvent(new Event('hashchange')); announce('נבחר מתכון: ' + recipe(p.dataset.pick).name); return; }
+  if (p) { update((s) => { if (s.session.recipeId !== p.dataset.pick) clearIngredientChecks(s.session); s.session.recipeId = p.dataset.pick; }); window.dispatchEvent(new Event('hashchange')); announce('נבחר מתכון: ' + recipe(p.dataset.pick).name); return; }
   const dm = e.target.closest('[data-delm]');
   if (dm && confirmDel()) { setBatch((b) => b.measurements.splice(+dm.dataset.delm, 1)); $('#msBox').innerHTML = batchView(batchMs(), cur()); }
   if (e.target.closest('#presentBtn')) { document.body.classList.add('present'); announce('מצב מסך גדול. Escape ליציאה'); }
 }
+// סימוני "נשקל ומוכן" של רכיבים (שלבים 3 ו-4) שייכים למתכון מסוים: מנקים אותם כשהמתכון מתחלף
+function clearIngredientChecks(session) { for (const k of Object.keys(session.checks)) if (/^[23]:/.test(k)) delete session.checks[k]; }
 const confirmDel = () => window.confirm('למחוק את המדידה?');
 
 function onChange(e) {
@@ -241,7 +243,7 @@ function onChange(e) {
   if (c) { update((s) => { s.session.checks[c.dataset.check] = c.checked; }); return; }
   if (e.target.id === 'wsPick') {
     const id = e.target.value || null;
-    update((s) => { s.session.workshopId = id; const w = s.workshops.find((x) => x.id === id); if (w && w.recipeId) s.session.recipeId = w.recipeId; });
+    update((s) => { s.session.workshopId = id; const w = s.workshops.find((x) => x.id === id); if (w && w.recipeId) { if (s.session.recipeId !== w.recipeId) clearIngredientChecks(s.session); s.session.recipeId = w.recipeId; } });
     toast(id ? 'הסדנה נבחרה' : 'תרגול עצמאי');
   }
   if (e.target.id === 'bDate') setBatch((b) => { b.bottlingDate = e.target.value; });

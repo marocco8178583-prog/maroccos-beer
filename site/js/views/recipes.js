@@ -53,6 +53,6 @@ export function detail([id]) {
 export function mountDetail(root, [id], signal) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('#presentBtn')) document.body.classList.add('present');
-    if (e.target.closest('#useRecipe')) update((s) => { s.session.recipeId = id; s.session.workshopId = null; s.session.step = 2; });
+    if (e.target.closest('#useRecipe')) update((s) => { if (s.session.recipeId !== id) for (const k of Object.keys(s.session.checks)) if (/^[23]:/.test(k)) delete s.session.checks[k]; s.session.recipeId = id; s.session.workshopId = null; s.session.step = 2; });
   }, { signal });
 }

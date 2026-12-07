@@ -19,7 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **In repo, waiting for upload:** 1.5.11 (2.12.2026). Home page "הבירות שלנו" section (`js/features/lineup.js`): label cards with a flip to the back, ABV from the label, and beer/cider filters.
+- **In repo, waiting for upload:** 1.5.12 (7.12.2026). Bug fixes from a code review: two tabs no longer re-save in an endless loop, a measurement without a valid date is no longer "stable", chart values are escaped, and ingredient checks reset when the recipe changes.
+- 1.5.11 (2.12.2026, waiting for upload together with 1.5.12). Home page "הבירות שלנו" section (`js/features/lineup.js`): label cards with a flip to the back, ABV from the label, and beer/cider filters.
 - 1.5.10 (2.12.2026, live). Print PDFs for the Belgian Blond labels (`assets/labels/print/`), with download buttons in the label dialog.
 - 1.5.9 (deploy 6b0fe0c, 2.12.2026). All 116 SHELL files return 200 and match the repo; the service worker installs.
   - 1.5.9 restored `crops/IMG_1051.jpg`. Without it, 1.5.8's service worker never installed, so there was no offline mode.
@@ -44,6 +45,7 @@
 - 29.11: "כ-0 שעות" on the event card is not a bug. The schema sets duration_min NOT NULL DEFAULT 180, CHECK 30–720.
 - Calculator showing "הזינו" above 60 participants: fixed in 1.5.8.
 - stability() saying "ירדה" for a rising reading: fixed in 1.5.8.
+- 7.12: two tabs saving to each other forever, "stable" for an undated measurement, unescaped chart dates, ingredient checks carried over to a new recipe: fixed in 1.5.12.
 - The ERR_TUNNEL errors in headless tests come from Supabase being blocked in the sandbox. They are not a site bug.
 
 ## Upgrade ideas (not built yet, by value)

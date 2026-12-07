@@ -24,11 +24,11 @@ export function densityChart(series, { height = 280, title = 'צפיפות לפ�
   let lines = '';
   series.forEach((s, i) => {
     const c = s.color || COLORS[i % COLORS.length];
-    const ps = [...s.points].sort((a, b) => a.date.localeCompare(b.date));
+    const ps = [...s.points].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
     lines += `<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${ps.map((p) => `${X(p.date)},${Y(p.sg)}`).join(' ')}"/>`;
-    ps.forEach((p) => { lines += `<circle cx="${X(p.date)}" cy="${Y(p.sg)}" r="5" fill="${p.added ? '#111111' : c}" stroke="${c}" stroke-width="2"><title>${esc(s.name)} · ${p.date} · ${p.sg.toFixed(3)}${p.type ? ' (' + p.type + ')' : ''}</title></circle>`; });
+    ps.forEach((p) => { lines += `<circle cx="${X(p.date)}" cy="${Y(p.sg)}" r="5" fill="${p.added ? '#111111' : c}" stroke="${c}" stroke-width="2"><title>${esc(s.name)} · ${esc(p.date)} · ${p.sg.toFixed(3)}${p.type ? ' (' + esc(p.type) + ')' : ''}</title></circle>`; });
   });
-  const table = `<div class="sr-only"><table><caption>${esc(title)}</caption><tr><th>סדרה</th><th>תאריך</th><th>צפיפות</th></tr>${series.flatMap((s) => s.points.map((p) => `<tr><td>${esc(s.name)}</td><td>${p.date}</td><td>${p.sg.toFixed(3)}</td></tr>`)).join('')}</table></div>`;
+  const table = `<div class="sr-only"><table><caption>${esc(title)}</caption><tr><th>סדרה</th><th>תאריך</th><th>צפיפות</th></tr>${series.flatMap((s) => s.points.map((p) => `<tr><td>${esc(s.name)}</td><td>${esc(p.date)}</td><td>${p.sg.toFixed(3)}</td></tr>`)).join('')}</table></div>`;
   return `<figure class="chart" style="margin:0"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" style="direction:ltr">${g}<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" class="axis" stroke="#8F897F"/>${lines}<text class="ax-text" x="12" y="14" font-size="12" fill="#B8B2A7">SG</text></svg>
     <div class="legend">${series.map((s, i) => `<span><i style="background:${s.color || COLORS[i % COLORS.length]}"></i>${esc(s.name)}</span>`).join('')}<span class="muted">○ = מדידה שנוספה במצב מדריך</span></div>${table}</figure>`;
 }

@@ -64,9 +64,11 @@ export const get = () => state || load();
 export const storageAvailable = () => storageOK;
 
 let saveTimer = null;
+// בזמן הצגה מחדש בעקבות שמירה בלשונית אחרת לא כותבים: אחרת שתי לשוניות כותבות זו לזו בלי סוף
+let muted = false;
 export function save() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(flush, 120);
+  if (!muted) saveTimer = setTimeout(flush, 120);
   subs.forEach((f) => f(state));
 }
 // מחזירה true אם הנתונים נשמרו במכשיר בפועל
@@ -112,6 +114,7 @@ window.addEventListener('pagehide', () => flush());
 // שתי לשוניות פתוחות: כשלשונית אחרת שומרת, טוענים את המצב שלה במקום לדרוס אותו בשמירה הבאה
 window.addEventListener('storage', (e) => {
   if (e.key !== KEY || !e.newValue) return;
-  try { const parsed = JSON.parse(e.newValue); clearTimeout(saveTimer); state = merge(defaults(), parsed); subs.forEach((f) => f(state)); window.dispatchEvent(new Event('hashchange')); }
+  try { const parsed = JSON.parse(e.newValue); clearTimeout(saveTimer); state = merge(defaults(), parsed); subs.forEach((f) => f(state));
+    muted = true; try { window.dispatchEvent(new Event('hashchange')); } finally { muted = false; } }
   catch { /* ערך לא תקין מלשונית אחרת — מתעלמים */ }
 });

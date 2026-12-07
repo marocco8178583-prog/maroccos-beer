@@ -48,7 +48,7 @@ export const abv = (og, fg) => (og - fg) * 131.25;
 
 export function measurements(r) {
   const extra = (meta(r.id).extraMeasurements || []).map((m) => ({ ...m, added: true }));
-  return [...(r.measurements || []), ...extra].sort((a, b) => a.date.localeCompare(b.date));
+  return [...(r.measurements || []), ...extra].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 }
 // רק מדידה שסומנה במפורש כ-OG. בלי OG מסומן לא מחשבים אלכוהול ולא יציבות.
 export const ogOf = (ms) => ms.find((m) => m.type === 'OG') || null;
@@ -67,6 +67,8 @@ export function stability(ms, settings = get().settings) {
   const tol = Number.isFinite(settings.stableTol) ? settings.stableTol : 0.001;
   if (diff > tol + 1e-9) return { status: 'changing', text: `הצפיפות ${b.sg > a.sg ? 'עלתה' : 'ירדה'} בין שתי המדידות האחרונות (${a.sg.toFixed(3)} ← ${b.sg.toFixed(3)}). לא הוכח סיום תסיסה.`, a, b };
   const minDays = Number.isFinite(settings.stableDays) ? settings.stableDays : 2;
+  // תאריך חסר או לא תקין: אי אפשר לדעת כמה ימים עברו, ולכן לא מכריזים על יציבות
+  if (!Number.isFinite(days)) return { status: 'insufficient', text: 'לאחת משתי המדידות האחרונות אין תאריך תקין. יש לתקן את התאריך.', a, b };
   if (days < minDays) return { status: 'too-close', text: `שתי מדידות זהות, אך רק ${days} ימים ביניהן (נדרשים לפחות ${minDays}).`, a, b };
   return { status: 'stable', text: `שתי מדידות יציבות (${b.sg.toFixed(3)}) בהפרש ${days} ימים. ניתן לשקול ביקבוק — באישור המדריך.`, a, b };
 }
