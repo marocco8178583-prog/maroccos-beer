@@ -633,3 +633,36 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .qr-sheet.no-names .qr-name,.qr-sheet.no-names .qr-url{display:none}
 @media (max-width:560px){.qr-block{flex-direction:column;text-align:center}}
 @media print{.qr-sheet{gap:4mm;justify-content:center;padding:8mm}.qr-card{border:1px dashed #999;border-radius:0;padding:2mm;width:calc(var(--qr) + 4mm)}}
+
+/* שובר מתנה (1.8.0) */
+.linkish{background:none;border:0;padding:0;color:var(--gold-2);text-decoration:underline;font:inherit;cursor:pointer}
+.gift-wrap{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.15fr);gap:18px;align-items:start}
+.gift-preview{position:sticky;top:90px}
+.gift-steps{padding-inline-start:20px;margin:6px 0 12px}.gift-steps li{margin-bottom:6px}
+.gift-card{--g:#B8862B;position:relative;background:linear-gradient(160deg,#FFF9EC,#F6E7C4);color:#2A1E0E;border-radius:18px;padding:22px 24px;border:3px double var(--g);box-shadow:0 18px 40px rgba(0,0,0,.45);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.gift-card::after{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--g) 50%,transparent);border-radius:12px;pointer-events:none}
+.gift-top{display:flex;align-items:center;gap:10px}
+.gift-top img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.gift-top div{display:flex;flex-direction:column}.gift-top small{color:#6B5530}
+.gift-brand{font-size:1.15rem;color:#7A4E12}
+.gift-emoji{margin-inline-start:auto;font-size:2rem}
+.gift-title{margin:14px 0 2px;font-size:2.3rem;color:#7A4E12!important;letter-spacing:.5px;text-align:center}
+.gift-sub{text-align:center;margin:0 0 14px;color:#6B5530;font-weight:600}
+.gift-to,.gift-from{margin:6px 0;font-size:1.15rem}.gift-to span,.gift-from span{color:#6B5530}
+.gift-from{text-align:left}
+.gift-msg{margin:8px 0;padding:10px 14px;background:rgba(255,255,255,.6);border-radius:10px;font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere}
+.gift-facts{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:12px 0;list-style:none;font-size:.85rem;color:#5A4422}
+.gift-facts li::before{content:"✦ ";color:var(--g)}
+.gift-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px dashed var(--g);padding-top:10px}
+.gift-bottom div{display:flex;flex-direction:column;gap:2px}.gift-bottom small{color:#6B5530;font-size:.75rem}
+.gift-code{font-size:1.3rem;letter-spacing:2px;color:#2A1E0E}
+.gift-valid{font-size:.68rem!important}
+.gift-qr{width:84px;height:84px;background:#fff;padding:3px;border-radius:6px;flex:none}
+@media (max-width:820px){.gift-wrap{grid-template-columns:1fr}.gift-preview{position:static;order:-1}}
+@media (max-width:420px){.gift-card{padding:16px}.gift-title{font-size:1.8rem}}
+@media print{
+  body[data-route="events"] .gift-wrap{display:block}
+  .gift-preview{position:static}
+  .gift-card{box-shadow:none;max-width:17cm;margin:1cm auto;color:#2A1E0E!important}
+  .gift-card .small,.gift-card small{color:#6B5530!important}
+}

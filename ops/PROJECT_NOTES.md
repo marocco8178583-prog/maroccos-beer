@@ -20,7 +20,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **In repo, waiting for upload:** 1.7.0 (7.12.2026). QR codes: `assets/qr/<id>.svg` (built by `ops/tools/make_qr.py`; run it again after adding a label or a recipe), a printable sticker page #/qr, a QR in the label dialog and a "קוד QR" button on the recipe page.
+- **In repo, waiting for upload:** 1.8.0 (7.12.2026). Gift voucher page #/gift (`js/views/gift.js`): the order goes to the owner on WhatsApp with a voucher number (MB-YYMM-XXXX); payment is arranged by the owner; the printed voucher is valid only after the owner confirms. No price, expiry or cancellation terms on purpose. The owner should keep a list of issued voucher numbers.
+- 1.7.0 (7.12.2026, waiting for upload with 1.8.0). QR codes: `assets/qr/<id>.svg` (built by `ops/tools/make_qr.py`; run it again after adding a label or a recipe), a printable sticker page #/qr, a QR in the label dialog and a "קוד QR" button on the recipe page.
 - 1.6.0 (7.12.2026, waiting for upload with 1.7.0). New "הבירה שלי" page (`js/views/mybeer.js`, #/my-beer): the participant's batch stage, next measurement with a calendar reminder, bottling, a countdown to the drink date. Local only, shares data with the guided workshop.
 - 1.5.12 (7.12.2026, waiting for upload with 1.6.0). Bug fixes from a code review: two tabs no longer re-save in an endless loop, a measurement without a valid date is no longer "stable", chart values are escaped, and ingredient checks reset when the recipe changes.
 - 1.5.11 (2.12.2026, waiting for upload together with 1.5.12). Home page "הבירות שלנו" section (`js/features/lineup.js`): label cards with a flip to the back, ABV from the label, and beer/cider filters.
@@ -55,7 +56,7 @@
 ## Upgrade ideas (not built yet, by value)
 1. ~~A "My beer" page~~: built in 1.6.0 (local). A later step could save it to the cloud account.
 2. ~~A QR code~~: built in 1.7.0.
-3. A gift voucher for a workshop.
+3. ~~A gift voucher~~: built in 1.8.0. If the owner sets a validity period or terms, add them to the voucher card in gift.js.
 4. A personal bottle label generator.
 5. An accessibility statement.
 6. Real testimonials. Use only real ones the owner provides.

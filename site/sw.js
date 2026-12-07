@@ -1,11 +1,13 @@
 // Service Worker — עבודה לא מקוונת אחרי הביקור הראשון.
 // צילומי המסך המקוריים נשמרים במטמון רק כשנצפים (לא מראש), כדי לחסוך מקום בנייד.
-const VERSION = 'mb-v1.7.0';
+const VERSION = 'mb-v1.8.0';
 const SHELL = [
   'js/features/carousel.js',
   'js/features/lineup.js',
   'js/views/mybeer.js',
   'js/views/qr.js',
+  'js/views/gift.js',
+  'assets/qr/events.svg',
   'assets/qr/amber-ale.svg',
   'assets/qr/bavarian-wheat.svg',
   'assets/qr/wheat-mint.svg',

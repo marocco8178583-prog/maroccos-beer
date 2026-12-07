@@ -25,6 +25,7 @@ import * as manage from './views/manage.js';
 import * as legal from './views/legal.js';
 import * as mybeer from './views/mybeer.js';
 import * as qr from './views/qr.js';
+import * as gift from './views/gift.js';
 import { faqPage } from './features/workshop-info.js';
 import * as api from './backend/supa.js';
 
@@ -44,6 +45,7 @@ const ROUTES = {
   about: { nav: 'about', title: 'אודות', render: about.render, mount: about.mount },
   // עמודים מגרסה 1.4.0 — מקושרים מה-footer ומעמוד אודות
   beers: { nav: 'about', title: 'הבירות שלנו', render: publicViews.beersPage, mount: publicViews.mountBeers },
+  gift: { nav: 'events', title: 'שובר מתנה', render: gift.render, mount: gift.mount },
   qr: { nav: 'about', title: 'קודי QR לבקבוקים', render: qr.render, mount: qr.mount },
   shop: { nav: 'about', title: 'חנות בקרוב', render: publicViews.shop, mount: publicViews.mountShop },
   // 1.5.0: חשבונות, סדנאות, יומן בענן, ניהול (Supabase). בלי הגדרת שרת — כל עמוד מסביר שהשירות עוד לא זמין.
