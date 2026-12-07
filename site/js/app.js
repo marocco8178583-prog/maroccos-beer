@@ -26,6 +26,7 @@ import * as legal from './views/legal.js';
 import * as mybeer from './views/mybeer.js';
 import * as qr from './views/qr.js';
 import * as gift from './views/gift.js';
+import * as mylabel from './views/mylabel.js';
 import { faqPage } from './features/workshop-info.js';
 import * as api from './backend/supa.js';
 
@@ -33,6 +34,7 @@ const ROUTES = {
   '': { nav: 'home', title: 'בית', render: home.home, mount: home.mount },
   workshop: { nav: 'workshop', title: 'סדנה', render: workshop.render, mount: workshop.mount },
   // 1.6.0: עמוד אישי למשתתף אחרי הסדנה
+  'my-label': { nav: 'mybeer', title: 'התווית שלי', render: mylabel.render, mount: mylabel.mount },
   'my-beer': { nav: 'mybeer', title: 'הבירה שלי', render: mybeer.render, mount: mybeer.mount },
   recipes: { nav: 'recipes', title: 'מתכונים', render: recipes.list, mount: recipes.mountList },
   recipe: { nav: 'recipes', title: 'מתכון', render: recipes.detail, mount: recipes.mountDetail },

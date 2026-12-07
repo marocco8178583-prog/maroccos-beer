@@ -112,7 +112,7 @@ export function render() {
       <div><label class="f" for="mbB2">תאריך ביקבוק</label><input id="mbB2" data-mb-date="bottlingDate" type="date" value="${esc(b.bottlingDate || '')}"></div>
       <div><label class="f" for="mbD2">מועד שתייה</label><input id="mbD2" data-mb-date="drinkDate" type="date" value="${esc(b.drinkDate || '')}"></div></div>
     <p class="small muted">אם נרשם תאריך בטעות, אפשר למחוק אותו כאן. הנתונים נשמרים במכשיר הזה בלבד.</p></details>
-  <div class="row no-print"><a class="btn sec" href="#/workshop/7">לסיכום הסדנה, תמונות והערות</a>${r ? `<a class="btn sec" href="#/recipe/${esc(r.id)}">למתכון</a>` : ''}<button class="btn sec" type="button" data-print="">🖨️ הדפסה</button></div>`;
+  <div class="row no-print"><a class="btn gold" href="#/my-label">🏷️ עיצוב תווית לבקבוקים</a><a class="btn sec" href="#/workshop/7">לסיכום הסדנה, תמונות והערות</a>${r ? `<a class="btn sec" href="#/recipe/${esc(r.id)}">למתכון</a>` : ''}<button class="btn sec" type="button" data-print="">🖨️ הדפסה</button></div>`;
 }
 
 export function mount(root, _p, signal) {
