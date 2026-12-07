@@ -53,3 +53,10 @@
 4. A personal bottle label generator.
 5. An accessibility statement.
 6. Real testimonials. Use only real ones the owner provides.
+
+## Claude skills (`.claude/skills/`)
+- `site-check`: offline check of `site/` (SHELL files, node --check, imports, JSON). Script: `check.py`.
+- `live-check`: live VERSION and SHELL files vs. the repo. Script: `live.py`.
+- `release`: bump VERSION, CHANGELOG, notes, check, zip for Netlify.
+- `add-recipe`, `add-label`: where recipe and label data live and the rules for them.
+- `daily-check`: short pointer to `ops/DAILY_CHECK.md`.
