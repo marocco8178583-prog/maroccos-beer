@@ -1,6 +1,6 @@
 // טעינת נתוני התוכן ופונקציות חישוב
 import { get } from './store.js';
-import { daysBetween } from './util.js';
+import { daysBetween, byDate } from './util.js';
 
 export const D = { recipes: [], equipmentList: [], equipment: [], photos: [], findings: [], drafts: [], manifest: [] };
 
@@ -42,13 +42,18 @@ export function allRecipes({ includeDrafts = true } = {}) {
   return list.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 }
 export const recipe = (id) => allRecipes().find((r) => r.id === id) || null;
+// בחירת מתכון למשתתף. סימוני "נשקל ומוכן" של הרכיבים (מפתחות 2:k ו-3:k) שייכים למתכון, ולכן מתאפסים כשהוא מתחלף.
+export function selectRecipe(session, id) {
+  if (session.recipeId !== id) for (const k of Object.keys(session.checks)) if (/^[23]:/.test(k)) delete session.checks[k];
+  session.recipeId = id;
+}
 export const meta = (id) => get().recipeMeta[id] || {};
 
 export const abv = (og, fg) => (og - fg) * 131.25;
 
 export function measurements(r) {
   const extra = (meta(r.id).extraMeasurements || []).map((m) => ({ ...m, added: true }));
-  return [...(r.measurements || []), ...extra].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+  return [...(r.measurements || []), ...extra].sort(byDate);
 }
 // רק מדידה שסומנה במפורש כ-OG. בלי OG מסומן לא מחשבים אלכוהול ולא יציבות.
 export const ogOf = (ms) => ms.find((m) => m.type === 'OG') || null;

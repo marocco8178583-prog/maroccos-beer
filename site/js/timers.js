@@ -86,13 +86,13 @@ export const fmt = (ms) => { const s = Math.ceil(ms / 1000); const m = Math.floo
 // HTML של טיימר מלא לשימוש בתצוגות
 export function timerHTML(t) {
   const left = leftMs(t), pct = 100 - (left / t.total) * 100;
-  return `<div class="timer${t.done ? ' done' : ''}" data-tid="${t.id}" role="timer" aria-label="${esc(t.label)}">
+  return `<div class="timer${t.done ? ' done' : ''}" data-tid="${esc(t.id)}" role="timer" aria-label="${esc(t.label)}">
     <div class="spread"><b>${esc(t.label)}</b><span class="t">${fmt(left)}</span></div>
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}" aria-label="התקדמות"><i style="width:${pct}%"></i></div>
     <div class="row" style="margin-top:8px">
-      <button class="btn gold sm" data-tact="toggle" data-id="${t.id}" type="button">${t.done ? 'הסתיים' : t.endAt ? 'השהה' : 'הפעל'}</button>
-      <button class="btn sec sm" data-tact="reset" data-id="${t.id}" type="button">איפוס</button>
-      <button class="btn sec sm" data-tact="remove" data-id="${t.id}" type="button">הסרה</button>
+      <button class="btn gold sm" data-tact="toggle" data-id="${esc(t.id)}" type="button">${t.done ? 'הסתיים' : t.endAt ? 'השהה' : 'הפעל'}</button>
+      <button class="btn sec sm" data-tact="reset" data-id="${esc(t.id)}" type="button">איפוס</button>
+      <button class="btn sec sm" data-tact="remove" data-id="${esc(t.id)}" type="button">הסרה</button>
     </div></div>`;
 }
 export const allTimersHTML = () => timers().length ? timers().map(timerHTML).join('') : '<p class="muted small">אין טיימרים פעילים.</p>';
@@ -114,7 +114,7 @@ document.addEventListener('click', (e) => {
 
 export function renderDock() {
   const dock = document.getElementById('dock'); if (!dock) return;
-  dock.innerHTML = timers().map((t) => `<button class="chip${t.done ? ' done' : ''}" data-dock="${t.id}" type="button" aria-label="טיימר ${esc(t.label)}"><span>⏱</span><span class="dt" style="direction:ltr">${fmt(leftMs(t))}</span><span class="small">${esc(t.label)}</span></button>`).join('');
+  dock.innerHTML = timers().map((t) => `<button class="chip${t.done ? ' done' : ''}" data-dock="${esc(t.id)}" type="button" aria-label="טיימר ${esc(t.label)}"><span>⏱</span><span class="dt" style="direction:ltr">${fmt(leftMs(t))}</span><span class="small">${esc(t.label)}</span></button>`).join('');
 }
 document.addEventListener('click', (e) => { const c = e.target.closest('[data-dock]'); if (c) location.hash = '#/tools/timers'; });
 
@@ -130,7 +130,7 @@ export function tick() {
       el.classList.toggle('done', t.done);
       const btn = el.querySelector('[data-tact="toggle"]'); if (btn) btn.textContent = t.done ? 'הסתיים' : t.endAt ? 'השהה' : 'הפעל';
     });
-    const chip = document.querySelector(`[data-dock="${t.id}"]`);
+    const chip = document.querySelector(`[data-dock="${esc(t.id)}"]`);
     if (chip) { chip.querySelector('.dt').textContent = fmt(leftMs(t)); chip.classList.toggle('done', t.done); }
   }
   if (changed) update(() => {});

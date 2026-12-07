@@ -23,7 +23,7 @@ const PANELS = {
   chart: () => {
     const rs = allRecipes().filter((r) => measurements(r).length);
     return `<h2>גרף צפיפות לפי תאריכים</h2><fieldset><legend>מתכונים להצגה</legend><div class="row">${rs.map((r, i) => `<label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" data-cr="${r.id}" ${i < 3 ? 'checked' : ''} style="width:24px;height:24px"> ${esc(r.name)}</label>`).join('')}</div>
-      ${get().workshops.length ? `<div class="row">${get().workshops.map((w) => `<label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" data-cw="${w.id}" style="width:24px;height:24px"> סדנה: ${esc(w.name)}</label>`).join('')}</div>` : ''}</fieldset>
+      ${get().workshops.length ? `<div class="row">${get().workshops.map((w) => `<label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" data-cw="${esc(w.id)}" style="width:24px;height:24px"> סדנה: ${esc(w.name)}</label>`).join('')}</div>` : ''}</fieldset>
       <p class="small muted">כל סדרה מוצגת על ציר התאריכים האמיתי שלה; כשמשווים אצוות מתקופות שונות הציר רחב.</p>
       <div id="chartOut"></div><div class="tbl-wrap" id="stabOut"></div>`;
   },

@@ -1,5 +1,5 @@
 import { esc, fmtDate } from '../util.js';
-import { allRecipes, recipe, measurements, photosFor, STYLE, scalable, openFindingsOn, MEAS_RE, PRIMING_RE } from '../data.js';
+import { allRecipes, recipe, measurements, photosFor, STYLE, scalable, openFindingsOn, MEAS_RE, PRIMING_RE, selectRecipe } from '../data.js';
 import { recipeCard, ingredientsHTML, measurementsTable, stabilityHTML, abvHTML, findingsHTML, galleryHTML, typeBadge, unv } from '../components.js';
 import { densityChart } from '../chart.js';
 import { t } from '../i18n.js';
@@ -53,6 +53,6 @@ export function detail([id]) {
 export function mountDetail(root, [id], signal) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('#presentBtn')) document.body.classList.add('present');
-    if (e.target.closest('#useRecipe')) update((s) => { if (s.session.recipeId !== id) for (const k of Object.keys(s.session.checks)) if (/^[23]:/.test(k)) delete s.session.checks[k]; s.session.recipeId = id; s.session.workshopId = null; s.session.step = 2; });
+    if (e.target.closest('#useRecipe')) update((s) => { selectRecipe(s.session, id); s.session.workshopId = null; s.session.step = 2; });
   }, { signal });
 }

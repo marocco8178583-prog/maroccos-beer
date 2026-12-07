@@ -80,7 +80,7 @@ export function findingsHTML(rid, { admin = false } = {}) {
 
 export function galleryHTML(list, { empty = 'אין תמונות משויכות.' } = {}) {
   if (!list.length) return `<p class="muted small">${empty}</p>`;
-  return `<div class="gallery">${list.map((p) => `<figure><img ${p.src ? `src="${p.src}" ` : ''}alt="${esc(p.alt)}" loading="lazy" data-zoom="${p.id || ''}"${p.upload ? ` data-upload="${p.upload}"` : ''}><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
+  return `<div class="gallery">${list.map((p) => `<figure><img ${p.src ? `src="${p.src}" ` : ''}alt="${esc(p.alt)}" loading="lazy" data-zoom="${esc(p.id || '')}"${p.upload ? ` data-upload="${esc(p.upload)}"` : ''}><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
     <p class="src-note">תמונות מתוך צילומי מסך של תיעוד ביתי — לא צילומי מוצר.</p>`;
 }
 document.addEventListener('click', (e) => {

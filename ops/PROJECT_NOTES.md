@@ -28,6 +28,7 @@
   - The 1.5.6 and 1.5.7 zips were never uploaded.
 
 ## Open items
+- Supabase security (RLS) was not checked on 7.12: the project is in a separate Supabase account that Claude's connector can't reach, and the sandbox blocks supabase.co. Check it in the Supabase dashboard (Advisors > Security) or connect that account.
 - `photo_findings.json`: 21 findings waiting for the instructor's decision. Never approve them automatically.
 - american-ipa:
   - The measured OG 1.040 is far below the kit's 1.080 and needs to be checked.

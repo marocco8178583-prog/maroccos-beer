@@ -1,7 +1,7 @@
 // מצב משתתף — 8 שלבים מודרכים
-import { esc, fmtDate, fmtSG, todayISO, daysBetween, toast, announce, $, $$ } from '../util.js';
+import { esc, fmtDate, fmtSG, todayISO, daysBetween, toast, announce, byDate, $, $$ } from '../util.js';
 import { get, update } from '../store.js';
-import { allRecipes, recipe, measurements as recipeMs, ogOf, abv, stability, photosFor, D, openFindingsOn, PRIMING_RE } from '../data.js';
+import { allRecipes, recipe, measurements as recipeMs, ogOf, abv, stability, photosFor, D, openFindingsOn, PRIMING_RE, selectRecipe } from '../data.js';
 import { recipeCard, ingredientsHTML, measurementsTable, stabilityHTML, abvHTML, galleryHTML, processHTML, safetyHTML, equipmentCards, unv, typeBadge } from '../components.js';
 import { allTimersHTML } from '../timers.js';
 import { densityChart } from '../chart.js';
@@ -66,7 +66,7 @@ const steps = [
   // 0 היכרות
   (r) => `<h2>ברוכים הבאים לסדנה</h2>
     <p>היום נעבור את כל הדרך: מבישול התירוש, דרך תסיסה ומדידות, ועד ביקבוק. חלק מהשלבים נמשכים ימים ושבועות — האפליקציה תשמור את ההתקדמות במכשיר שלכם.</p>
-    ${get().workshops.length ? `<fieldset><legend>הסדנה שלי</legend><label class="f" for="wsPick">בחרו סדנה (הוגדרה ע״י המדריך)</label><select id="wsPick"><option value="">ללא סדנה — תרגול עצמאי</option>${get().workshops.map((w) => `<option value="${w.id}" ${w.id === S().workshopId ? 'selected' : ''}>${esc(w.name)} · ${fmtDate(w.date)}</option>`).join('')}</select></fieldset>` : ''}
+    ${get().workshops.length ? `<fieldset><legend>הסדנה שלי</legend><label class="f" for="wsPick">בחרו סדנה (הוגדרה ע״י המדריך)</label><select id="wsPick"><option value="">ללא סדנה — תרגול עצמאי</option>${get().workshops.map((w) => `<option value="${esc(w.id)}" ${w.id === S().workshopId ? 'selected' : ''}>${esc(w.name)} · ${fmtDate(w.date)}</option>`).join('')}</select></fieldset>` : ''}
     <h3>מפת התהליך</h3>${processHTML()}
     <h3>בטיחות</h3>${safetyHTML()}${checklist(0, r)}`,
   // 1 ציוד
@@ -192,7 +192,7 @@ export function mount(root, params, signal) {
     e.preventDefault();
     const sg = parseFloat($('#mSG').value), date = $('#mDate').value, type = $('#mType').value;
     if (!(sg > 0.98 && sg < 1.2) || !date) { toast('צפיפות לא תקינה (לדוגמה 1.050)'); return; }
-    setBatch((b) => { b.measurements = b.measurements || []; b.measurements.push({ date, sg, ...(type ? { type } : {}) }); b.measurements.sort((a, c) => a.date.localeCompare(c.date)); });
+    setBatch((b) => { b.measurements = b.measurements || []; b.measurements.push({ date, sg, ...(type ? { type } : {}) }); b.measurements.sort(byDate); });
     $('#msBox').innerHTML = batchView(batchMs(), cur()); $('#mSG').value = '';
     if (type === 'OG') $('#mType').value = '';
     announce(`נרשמה מדידה ${sg.toFixed(3)}`); toast('המדידה נשמרה');
@@ -229,13 +229,11 @@ function onClick(e) {
     return;
   }
   const p = e.target.closest('[data-pick]');
-  if (p) { update((s) => { if (s.session.recipeId !== p.dataset.pick) clearIngredientChecks(s.session); s.session.recipeId = p.dataset.pick; }); window.dispatchEvent(new Event('hashchange')); announce('נבחר מתכון: ' + recipe(p.dataset.pick).name); return; }
+  if (p) { update((s) => selectRecipe(s.session, p.dataset.pick)); window.dispatchEvent(new Event('hashchange')); announce('נבחר מתכון: ' + recipe(p.dataset.pick).name); return; }
   const dm = e.target.closest('[data-delm]');
   if (dm && confirmDel()) { setBatch((b) => b.measurements.splice(+dm.dataset.delm, 1)); $('#msBox').innerHTML = batchView(batchMs(), cur()); }
   if (e.target.closest('#presentBtn')) { document.body.classList.add('present'); announce('מצב מסך גדול. Escape ליציאה'); }
 }
-// סימוני "נשקל ומוכן" של רכיבים (שלבים 3 ו-4) שייכים למתכון מסוים: מנקים אותם כשהמתכון מתחלף
-function clearIngredientChecks(session) { for (const k of Object.keys(session.checks)) if (/^[23]:/.test(k)) delete session.checks[k]; }
 const confirmDel = () => window.confirm('למחוק את המדידה?');
 
 function onChange(e) {
@@ -243,7 +241,7 @@ function onChange(e) {
   if (c) { update((s) => { s.session.checks[c.dataset.check] = c.checked; }); return; }
   if (e.target.id === 'wsPick') {
     const id = e.target.value || null;
-    update((s) => { s.session.workshopId = id; const w = s.workshops.find((x) => x.id === id); if (w && w.recipeId) { if (s.session.recipeId !== w.recipeId) clearIngredientChecks(s.session); s.session.recipeId = w.recipeId; } });
+    update((s) => { s.session.workshopId = id; const w = s.workshops.find((x) => x.id === id); if (w && w.recipeId) selectRecipe(s.session, w.recipeId); });
     toast(id ? 'הסדנה נבחרה' : 'תרגול עצמאי');
   }
   if (e.target.id === 'bDate') setBatch((b) => { b.bottlingDate = e.target.value; });

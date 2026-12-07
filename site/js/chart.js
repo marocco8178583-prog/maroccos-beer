@@ -1,5 +1,5 @@
 // גרף צפיפות לפי תאריכים (SVG ללא ספריות חיצוניות)
-import { esc } from './util.js';
+import { esc, byDate } from './util.js';
 
 // צבעי סדרות שקריאים על רקע כהה (וגם בהדפסה)
 const COLORS = ['#DE8F3C', '#6FA8DC', '#9CC56B', '#D67FB0', '#D4AF37', '#A0A0F0', '#F08A80'];
@@ -24,7 +24,7 @@ export function densityChart(series, { height = 280, title = 'צפיפות לפ�
   let lines = '';
   series.forEach((s, i) => {
     const c = s.color || COLORS[i % COLORS.length];
-    const ps = [...s.points].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+    const ps = [...s.points].sort(byDate);
     lines += `<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${ps.map((p) => `${X(p.date)},${Y(p.sg)}`).join(' ')}"/>`;
     ps.forEach((p) => { lines += `<circle cx="${X(p.date)}" cy="${Y(p.sg)}" r="5" fill="${p.added ? '#111111' : c}" stroke="${c}" stroke-width="2"><title>${esc(s.name)} · ${esc(p.date)} · ${p.sg.toFixed(3)}${p.type ? ' (' + esc(p.type) + ')' : ''}</title></circle>`; });
   });

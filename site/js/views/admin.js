@@ -1,5 +1,5 @@
 // מצב מדריך: סדנאות, משתתפים, מדידות, מתכונים ואישורים, מלאי, תמונות, גיבוי והגדרות
-import { esc, fmtDate, fmtSG, todayISO, uid, toast, download, $ } from '../util.js';
+import { esc, fmtDate, fmtSG, todayISO, uid, toast, download, byDate, $ } from '../util.js';
 import { get, update, exportJSON, importJSON, reset, storageAvailable, beforeRestoreInfo, undoRestore, SCHEMA, defaults } from '../store.js';
 import { D, allRecipes, recipe, measurements, findingsFor, findingState, stability, STAB_BADGE, photo, scalable, meta } from '../data.js';
 import { measurementsTable, stabilityHTML, abvHTML, galleryHTML, typeBadge } from '../components.js';
@@ -47,7 +47,7 @@ const P = {
       <div><label class="f" for="nwR">מתכון</label><select id="nwR">${recipeOpts()}</select></div>
       <div><button class="btn" type="submit">יצירה</button></div></form></section>
     <section class="panel"><h2>סדנאות (${ws.length})</h2>${ws.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>סדנה</th><th>תאריך</th><th>מתכון</th><th>משתתפים</th><th>מצב תסיסה</th><th></th></tr></thead><tbody>
-      ${ws.map((w) => { const st = stability(w.measurements || []); const [c, l] = STAB_BADGE[st.status]; return `<tr><td><b>${esc(w.name)}</b></td><td>${fmtDate(w.date)}</td><td>${esc(recipe(w.recipeId)?.name || '—')}</td><td>${w.participants.length}</td><td>${(w.measurements || []).length ? `<span class="badge ${c}">${l}</span>` : '—'}</td><td><a class="btn sm" href="#/admin/workshops/${w.id}">ניהול</a></td></tr>`; }).join('')}
+      ${ws.map((w) => { const st = stability(w.measurements || []); const [c, l] = STAB_BADGE[st.status]; return `<tr><td><b>${esc(w.name)}</b></td><td>${fmtDate(w.date)}</td><td>${esc(recipe(w.recipeId)?.name || '—')}</td><td>${w.participants.length}</td><td>${(w.measurements || []).length ? `<span class="badge ${c}">${l}</span>` : '—'}</td><td><a class="btn sm" href="#/admin/workshops/${esc(w.id)}">ניהול</a></td></tr>`; }).join('')}
       </tbody></table></div>` : '<p class="muted">עוד אין סדנאות. צרו סדנה ראשונה למעלה.</p>'}</section>`;
   },
 
@@ -60,7 +60,7 @@ const P = {
           const s = findingState(f.id);
           return `<tr><td><b>${esc(f.field)}</b><div class="small muted">${esc(f.text)}</div></td><td>${f.options.map((o) => `<div>• ${esc(o)}</div>`).join('')}${f.all ? '<div class="small muted">אישור כמקשה אחת</div>' : f.options.length > 1 ? '<div class="small muted">בחרו ערך אחד</div>' : ''}</td><td class="small">${esc(f.source)}</td>
           <td style="min-width:200px">${s ? `<span class="badge ${s.status === 'approved' ? 'ok' : 'bad'}">${s.status === 'approved' ? 'אושר' : 'נדחה'}</span>${s.choice ? `<div class="small">${esc(s.choice)}</div>` : ''}<div class="small muted">${new Date(s.at).toLocaleString('he-IL')}</div><button class="btn sec sm" type="button" data-act="fReset" data-id="${f.id}">ביטול החלטה</button>`
-            : `<span class="badge warn">${f.kind === 'conflict' ? 'סתירה — ' : ''}דורש אישור</span>${f.options.length > 1 && !f.all ? `<select data-fchoice="${f.id}" aria-label="בחירת ערך" style="margin:6px 0">${f.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>` : ''}
+            : `<span class="badge warn">${f.kind === 'conflict' ? 'סתירה — ' : ''}דורש אישור</span>${f.options.length > 1 && !f.all ? `<select data-fchoice="${esc(f.id)}" aria-label="בחירת ערך" style="margin:6px 0">${f.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>` : ''}
               <div class="row" style="margin-top:6px"><button class="btn sm" type="button" data-act="fApprove" data-id="${f.id}">אישור</button><button class="btn sec sm" type="button" data-act="fReject" data-id="${f.id}">דחייה</button></div>`}</td></tr>`;
         }).join('')}</tbody></table></div>` : '<p class="muted small">אין ממצאים פתוחים למתכון זה.</p>'}
         <p class="small muted">אישור ממצא מתעד את ההחלטה; הוא אינו משנה את קובץ המקור recipes.json. לעדכון קבוע — עדכנו את הקובץ לפי ההחלטות (ייצוא בלשונית "גיבוי").</p>
@@ -100,7 +100,7 @@ const P = {
       <p class="small muted">נשמרות כקבצים ב-IndexedDB של הדפדפן. הגיבוי ל-JSON כולל את הפרטים בלבד, לא את הקבצים.</p>
       <div class="fields" style="align-items:end"><div><label class="f" for="upR">שיוך למתכון</label><select id="upR"><option value="">—</option>${recipeOpts()}</select></div>
         <div><label class="btn" for="upF" style="cursor:pointer">📷 העלאת תמונות</label><input id="upF" type="file" accept="image/*" multiple class="sr-only"></div></div>
-      ${ups.length ? `<div class="tbl-wrap"><table class="tbl"><tbody>${ups.map((u, i) => `<tr><td style="width:110px"><img data-upload="${u.id}" alt="${esc(u.alt)}" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></td><td><textarea data-ualt="${i}" aria-label="טקסט חלופי">${esc(u.alt)}</textarea><div class="small muted">${esc(recipe(u.recipe)?.name || '')} ${u.workshopId ? '· ' + esc(W(u.workshopId)?.name || '') : ''}</div></td><td><button class="btn sec sm" type="button" data-act="delUp" data-i="${i}">מחיקה</button></td></tr>`).join('')}</tbody></table></div>` : ''}</section>`;
+      ${ups.length ? `<div class="tbl-wrap"><table class="tbl"><tbody>${ups.map((u, i) => `<tr><td style="width:110px"><img data-upload="${esc(u.id)}" alt="${esc(u.alt)}" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></td><td><textarea data-ualt="${i}" aria-label="טקסט חלופי">${esc(u.alt)}</textarea><div class="small muted">${esc(recipe(u.recipe)?.name || '')} ${u.workshopId ? '· ' + esc(W(u.workshopId)?.name || '') : ''}</div></td><td><button class="btn sec sm" type="button" data-act="delUp" data-i="${i}">מחיקה</button></td></tr>`).join('')}</tbody></table></div>` : ''}</section>`;
   },
 
   backup() {
@@ -131,7 +131,7 @@ function workshopEdit(w) {
   const r = recipe(w.recipeId), ms = w.measurements || [];
   const ups = get().uploads.filter((u) => u.workshopId === w.id);
   return `<p><a href="#/admin/workshops">→ כל הסדנאות</a></p>
-  <section class="panel"><div class="spread"><h2 style="margin:0">${esc(w.name)}</h2><div class="row"><button class="btn gold sm" type="button" data-act="runWs" data-id="${w.id}">▶ פתיחה במצב משתתף</button><button class="btn danger sm" type="button" data-act="delWs" data-id="${w.id}">מחיקה</button></div></div>
+  <section class="panel"><div class="spread"><h2 style="margin:0">${esc(w.name)}</h2><div class="row"><button class="btn gold sm" type="button" data-act="runWs" data-id="${esc(w.id)}">▶ פתיחה במצב משתתף</button><button class="btn danger sm" type="button" data-act="delWs" data-id="${esc(w.id)}">מחיקה</button></div></div>
     <div class="fields" style="margin-top:10px">
       <div><label class="f" for="wN">שם</label><input id="wN" data-w="name" type="text" value="${esc(w.name)}"></div>
       <div><label class="f" for="wD">תאריך</label><input id="wD" data-w="date" type="date" value="${esc(w.date)}"></div>
@@ -334,11 +334,11 @@ export function mount(root, [tab = 'workshops', id], signal) {
     if (f.id === 'addM') {
       const sg = parseFloat($('#amS').value); if (!(sg > 0.98 && sg < 1.2)) { toast('צפיפות לא תקינה'); return; }
       const type = $('#amT').value, note = $('#amN').value.trim();
-      upW((w) => { w.measurements.push({ date: $('#amD').value, sg, ...(type ? { type } : {}), ...(note ? { note } : {}) }); w.measurements.sort((a, b) => a.date.localeCompare(b.date)); }); rerender();
+      upW((w) => { w.measurements.push({ date: $('#amD').value, sg, ...(type ? { type } : {}), ...(note ? { note } : {}) }); w.measurements.sort(byDate); }); rerender();
     }
     if (f.dataset.addm) {
       const rid = f.dataset.addm, sg = parseFloat(f.sg.value); if (!(sg > 0.98 && sg < 1.2)) { toast('צפיפות לא תקינה'); return; }
-      update((s) => { const m = s.recipeMeta[rid] = s.recipeMeta[rid] || {}; m.extraMeasurements = m.extraMeasurements || []; m.extraMeasurements.push({ date: f.d.value, sg }); m.extraMeasurements.sort((a, b) => a.date.localeCompare(b.date)); }); rerender();
+      update((s) => { const m = s.recipeMeta[rid] = s.recipeMeta[rid] || {}; m.extraMeasurements = m.extraMeasurements || []; m.extraMeasurements.push({ date: f.d.value, sg }); m.extraMeasurements.sort(byDate); }); rerender();
     }
   });
   // מחיקת מדידה מסדנה
