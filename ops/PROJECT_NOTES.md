@@ -60,3 +60,4 @@
 - `release`: bump VERSION, CHANGELOG, notes, check, zip for Netlify.
 - `add-recipe`, `add-label`: where recipe and label data live and the rules for them.
 - `daily-check`: short pointer to `ops/DAILY_CHECK.md`.
+- `webapp-testing`, `frontend-design`: official Anthropic skills (browser testing with Playwright; design guidance). Sources in `.claude/skills/SOURCES.md`.
