@@ -4,6 +4,8 @@ import { recipeCard, ingredientsHTML, measurementsTable, stabilityHTML, abvHTML,
 import { densityChart } from '../chart.js';
 import { t } from '../i18n.js';
 import { update } from '../store.js';
+import { openDialog } from '../util.js';
+import { labelItems, qrBlockHTML, qrSrc } from '../features/carousel.js';
 
 export function list() {
   return `<div class="page-hero ph-recipes"><h1>ספריית מתכונים</h1>
@@ -32,7 +34,7 @@ export function detail([id]) {
   const primPending = openFindingsOn(r.id, PRIMING_RE).length;
   return `<p class="no-print"><a href="#/recipes">→ ספריית מתכונים</a></p>
   <div class="spread"><h1 style="margin:0">${esc(r.name)}</h1>
-    <div class="row no-print"><button class="btn sec sm" type="button" data-print="">🖨️ ${t('print')}</button><button class="btn sec sm" type="button" id="presentBtn">🖥️ ${t('present')}</button><a class="btn sm" href="#/workshop/2" id="useRecipe" data-id="${r.id}">שימוש בסדנה</a></div></div>
+    <div class="row no-print"><button class="btn sec sm" type="button" data-print="">🖨️ ${t('print')}</button><button class="btn sec sm" type="button" id="presentBtn">🖥️ ${t('present')}</button>${labelItems().some((l) => l.id === r.id) ? '<button class="btn sec sm" type="button" id="qrBtn">▦ קוד QR</button>' : ''}<a class="btn sm" href="#/workshop/2" id="useRecipe" data-id="${r.id}">שימוש בסדנה</a></div></div>
   <p class="row">${typeBadge(r)} ${r.draft ? `<span class="badge photo">${t('draft')}</span>` : ''} <span class="muted">${esc(STYLE[r.id] || '')}</span></p>
   ${r.draft ? '<div class="alert warn"><strong>מתכון מתוך הצילומים — טרם אושר</strong>המתכון אינו חלק מ-recipes.json. הוא מוצג כדי שהמדריך יוכל לאשר או לדחות אותו.</div>' : ''}
   ${r.type === 'cider' ? '<div class="alert info">סיידר: אין שלב הרתחת כשות.</div>' : ''}
@@ -48,11 +50,17 @@ export function detail([id]) {
   ${ms.length ? `<section class="panel"><h2>גרף צפיפות</h2>${densityChart([{ name: r.name, points: ms }])}</section>` : ''}
   ${findingsHTML(r.id)}
   <section class="panel no-print"><h2>תמונות</h2>${galleryHTML(photosFor({ recipe: r.id }))}</section>
+  ${labelItems().some((l) => l.id === r.id) ? `<p class="print-only"><img src="${qrSrc(r.id)}" alt="" style="width:2.5cm;height:2.5cm"> סרקו לגרסה העדכנית של המתכון</p>` : ''}
   <p class="print-only small">הודפס מ-Marocco's Beer · ${new Date().toLocaleDateString('he-IL')}</p>`;
 }
 export function mountDetail(root, [id], signal) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('#presentBtn')) document.body.classList.add('present');
+    if (e.target.closest('#qrBtn')) {
+      const it = labelItems().find((l) => l.id === id);
+      if (it) { const d = openDialog(`<h2>${esc(it.name)}</h2><p>מציגים את המסך למשתתפים, והם סורקים ופותחים את המתכון בטלפון שלהם.</p><img class="qr-big" src="${qrSrc(it.id)}" alt="קוד QR למתכון ${esc(it.name)}">${qrBlockHTML(it)}`, { label: 'קוד QR למתכון', cls: 'qr-dialog' });
+      d.addEventListener('click', (ev) => { if (ev.target.closest('a[href^="#/"]')) d.close(); }); }
+    }
     if (e.target.closest('#useRecipe')) update((s) => { selectRecipe(s.session, id); s.session.workshopId = null; s.session.step = 2; });
   }, { signal });
 }

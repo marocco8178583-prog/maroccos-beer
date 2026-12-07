@@ -17,6 +17,13 @@ export const BOTTLE_LABELS = [
   { id: 'mango-cider', name: 'סיידר מנגו', en: 'Mango Cider' }
 ];
 export const labelSrc = (id, side) => `assets/labels/${id}-${side}.webp`;
+// קודי QR (1.7.0): קובצי SVG שנוצרים מראש ב-ops/tools/make_qr.py. כל קוד פותח את עמוד המתכון, ובירה בלי מתכון — את עמוד הבירות.
+export const SITE_URL = 'https://maroccobeer.netlify.app/';
+export const qrSrc = (id) => `assets/qr/${id}.svg`;
+export const qrTarget = (it) => SITE_URL + (it.recipe ? `#/recipe/${it.id}` : '#/beers');
+export const qrBlockHTML = (it) => `<div class="qr-block"><img src="${qrSrc(it.id)}" alt="קוד QR ל${it.recipe ? 'מתכון' : 'עמוד הבירות'}: ${esc(it.name)}" width="132" height="132">
+  <div><b>סורקים ומגיעים ${it.recipe ? 'למתכון' : 'לעמוד הבירות'}</b><p class="small muted" dir="ltr">${esc(qrTarget(it).replace('https://', ''))}</p>
+  <a class="btn sec sm" href="${qrSrc(it.id)}" download="qr-${esc(it.id)}.svg">הורדת הקוד (SVG)</a> <a class="btn sec sm" href="#/qr">דף מדבקות להדפסה</a></div></div>`;
 
 export function labelItems() {
   const recipes = new Map(allRecipes().map((r) => [r.id, r]));
@@ -85,7 +92,7 @@ export function mountCarousel(root, signal) {
         `<figure><img src="${labelSrc(it.id, s)}" alt="תווית ${esc(it.name)} — צד ${s === 'front' ? 'קדמי' : 'אחורי'}"><figcaption>${s === 'front' ? 'צד קדמי' : 'צד אחורי'}</figcaption></figure>`).join('');
       // קובצי הדפסה (PDF) — רק לתוויות שיש להן קובץ מהבעלים (1.5.10)
       const prints = (it.print || []).map((p) => `<a class="btn sec sm" href="assets/labels/print/${esc(p.file)}" download aria-label="הורדת קובץ PDF להדפסה, צד ${p.side === 'front' ? 'קדמי' : 'אחורי'}, ${esc(p.size)}">PDF להדפסה · ${p.side === 'front' ? 'קדמי' : 'אחורי'} <bdi dir="ltr">${esc(p.size.replace(" ס״מ", ""))}</bdi> ס״מ</a>`).join(' ');
-      dlg.querySelector('.label-dialog-link').innerHTML = (it.recipe ? `<a class="btn gold" href="#/recipe/${esc(it.id)}">למתכון ולמדידות</a>` : '<span class="small muted">המתכון עוד לא נוסף לאתר.</span>') + (prints ? ` ${prints}` : '');
+      dlg.querySelector('.label-dialog-link').innerHTML = (it.recipe ? `<a class="btn gold" href="#/recipe/${esc(it.id)}">למתכון ולמדידות</a>` : '<span class="small muted">המתכון עוד לא נוסף לאתר.</span>') + (prints ? ` ${prints}` : '') + qrBlockHTML(it);
       dlg.showModal();
     }, { signal });
     if (dlg) {

@@ -30,7 +30,7 @@ const recipeOpts = (sel) => allRecipes().map((r) => `<option value="${r.id}" ${r
 export function render([tab = 'workshops', id]) {
   const openCount = D.findings.filter((f) => !findingState(f.id)).length;
   return `<div class="spread"><h1 style="margin:0">מצב מדריך</h1>${storageAvailable() ? '<span class="badge ok">נשמר במכשיר</span>' : '<span class="badge bad">השמירה המקומית חסומה בדפדפן זה</span>'}</div>
-  <p class="small muted">מצב מדריך מקומי: מנהל רק נתונים שנשמרים במכשיר הזה, ואינו נותן גישה למידע של משתמשים אחרים. ניהול סדנאות, נרשמים ותוכן באתר נעשה ב<a href="#/manage">ממשק הניהול</a> (מנהלים מורשים בלבד).</p>
+  <p class="small muted">מצב מדריך מקומי: מנהל רק נתונים שנשמרים במכשיר הזה, ואינו נותן גישה למידע של משתמשים אחרים. ניהול סדנאות, נרשמים ותוכן באתר נעשה ב<a href="#/manage">ממשק הניהול</a> (מנהלים מורשים בלבד). <a href="#/qr">קודי QR לבקבוקים להדפסה</a>.</p>
   <p class="muted">כל השינויים נשמרים מיד במכשיר וממשיכים אחרי רענון. מומלץ לגבות לקובץ JSON בסוף כל סדנה.</p>
   <div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" type="button" aria-selected="${k === tab}" data-tab="${k}">${n}${k === 'findings' && openCount ? ` <span class="badge warn">${openCount}</span>` : ''}</button>`).join('')}</div>
   <div role="tabpanel">${(P[tab] || P.workshops)(id)}</div>`;

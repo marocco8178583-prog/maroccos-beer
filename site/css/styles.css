@@ -618,3 +618,18 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .mb-due.mb-overdue b,.mb-due.mb-today b{color:var(--amber,#DE8F3C)}
 @media (max-width:560px){.mb-timeline{gap:3px}.mb-step{padding:8px 2px}.mb-step b{font-size:.8rem}.mb-dot{width:30px;height:30px;font-size:.9rem}.mb-label{width:72px}}
 @media print{.mb-step{border-color:#999}}
+
+/* קודי QR (1.7.0) */
+.qr-block{display:flex;gap:14px;align-items:center;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-inset);text-align:right}
+.qr-block img{width:132px;height:132px;background:#fff;border-radius:6px;flex:none}
+.qr-block p{margin:4px 0 8px;word-break:break-all}
+.qr-big{display:block;width:min(70vw,360px);height:auto;margin:10px auto;background:#fff;border-radius:8px}
+.qr-dialog .qr-block img{display:none}
+.qr-sheet{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px}
+.qr-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;background:#fff;color:#111;border-radius:10px;width:calc(var(--qr) + 20px);break-inside:avoid;page-break-inside:avoid}
+.qr-card img{width:var(--qr);height:var(--qr)}
+.qr-name{font-size:.8rem;text-align:center;line-height:1.2}
+.qr-url{font-size:.55rem;color:#555;text-align:center;word-break:break-all}
+.qr-sheet.no-names .qr-name,.qr-sheet.no-names .qr-url{display:none}
+@media (max-width:560px){.qr-block{flex-direction:column;text-align:center}}
+@media print{.qr-sheet{gap:4mm;justify-content:center;padding:8mm}.qr-card{border:1px dashed #999;border-radius:0;padding:2mm;width:calc(var(--qr) + 4mm)}}
