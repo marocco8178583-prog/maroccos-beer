@@ -19,6 +19,7 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
+- **In repo, waiting for upload:** 1.5.13 (9.12.2026): accessibility fixes (axe: 3 findings to 0) and tapping a label flips it.
 - 1.5.12 (9.12.2026, live, deploy 6b1969cb; all 117 SHELL files return 200 and match the repo). The flip button on the "הבירות שלנו" cards moved below the label (on phones it hid label text). Includes 1.5.11.
 - 1.5.11 (2.12.2026, never uploaded on its own). Home page "הבירות שלנו" section (`js/features/lineup.js`): label cards with a flip to the back, ABV from the label, and beer/cider filters.
 - 1.5.10 (2.12.2026, live). Print PDFs for the Belgian Blond labels (`assets/labels/print/`), with download buttons in the label dialog.

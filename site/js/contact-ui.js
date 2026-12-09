@@ -61,6 +61,10 @@ export function mountContactChrome(doc = document) {
     a.href = waHref(WHATSAPP_MESSAGE); a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.setAttribute('aria-label', `שליחת הודעת WhatsApp ל-${C.businessName} (נפתח בלשונית חדשה)`);
     a.innerHTML = `${icon('chat')}<span class="wa-fab-txt">WhatsApp</span>`;
-    doc.body.appendChild(a);
+    // בתוך אזור עם שם, כדי שקוראי מסך ימצאו אותו (נגישות, 1.5.13).
+    const box = doc.createElement('aside');
+    box.setAttribute('aria-label', 'יצירת קשר מהירה');
+    box.appendChild(a);
+    doc.body.appendChild(box);
   }
 }

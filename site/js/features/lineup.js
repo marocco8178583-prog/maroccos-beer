@@ -33,7 +33,7 @@ export function lineupHTML() {
   const n = { all: items.length, beer: items.filter((i) => i.kind === 'beer').length, cider: items.filter((i) => i.kind === 'cider').length };
   return `<section class="lineup" aria-labelledby="lineupH">
   <div class="spread"><h2 id="lineupH" class="sec-title">הבירות שלנו</h2><a href="#/beers">לכל הבירות והתוויות ←</a></div>
-  <p class="muted lineup-lead">כל בירה וסיידר מקבלים תווית משלהם. לחצו על "הצד האחורי" כדי לראות מה כתוב מאחור.</p>
+  <p class="muted lineup-lead">כל בירה וסיידר מקבלים תווית משלהם. לחצו על התווית או על "הצד האחורי" כדי לראות מה כתוב מאחור.</p>
   <div class="chips lineup-filter" role="group" aria-label="סינון">
     <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">הכול <span>${n.all}</span></button>
     <button type="button" class="chip-btn" data-filter="beer" aria-pressed="false">🍺 בירות <span>${n.beer}</span></button>
@@ -68,7 +68,9 @@ export function mountLineup(root, signal) {
       sec.querySelectorAll('.beer-card').forEach((c) => { c.hidden = f.dataset.filter !== 'all' && c.dataset.kind !== f.dataset.filter; });
       return;
     }
-    const b = e.target.closest('[data-flip]'); if (!b) return;
+    // לחיצה על התווית עצמה הופכת אותה, כמו הכפתור שמתחתיה (1.5.13).
+    const b = e.target.closest('[data-flip]') || e.target.closest('.beer-label')?.closest('.beer-card')?.querySelector('[data-flip]');
+    if (!b) return;
     const card = b.closest('.beer-card');
     const back = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', String(back));

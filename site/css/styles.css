@@ -583,6 +583,7 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .beer-label{display:grid;place-items:center;aspect-ratio:4/5;padding:var(--space-4);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--beer) 38%,transparent),transparent 70%),var(--bg-inset)}
 .beer-label img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
 .beer-label img[hidden]{display:none}
+.beer-label{cursor:pointer}
 .beer-flip{align-self:center;margin-top:var(--space-2);appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--space-3);border:1px solid var(--line-2);border-radius:var(--radius-pill);background:var(--bg-3,var(--bg-2));color:var(--text);font:inherit;font-size:var(--fs-xs);cursor:pointer}
 .beer-flip:hover{border-color:var(--beer)}
 .beer-flip:focus-visible{outline:none;box-shadow:var(--focus)}
@@ -590,7 +591,7 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .beer-body h3{margin:0;line-height:1.25}
 .beer-body h3 small{display:block;color:var(--text-3);font-size:var(--fs-xs);font-weight:400;letter-spacing:.06em;text-transform:uppercase;text-align:right}
 .beer-meta{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);font-size:var(--fs-xs)}
-.beer-kind{color:var(--beer);font-weight:var(--fw-bold);letter-spacing:.04em}
+.beer-kind{color:color-mix(in srgb,var(--beer) 62%,#fff);font-weight:var(--fw-bold);letter-spacing:.04em}
 .beer-abv{background:var(--bg-4);border-radius:var(--radius-pill);padding:2px var(--space-2);color:var(--text)}
 .beer-taste{margin:0;font-weight:var(--fw-bold)}
 .beer-body p.small{margin:0}
