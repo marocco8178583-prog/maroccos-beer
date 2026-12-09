@@ -13,7 +13,7 @@ export function render() {
     <button class="btn sec sm" type="button" data-ef="photo" aria-pressed="false">בצילום</button>
     <button class="btn sec sm" type="button" data-ef="owned" aria-pressed="false">ברשותי</button>
     <button class="btn sec sm" type="button" data-ef="demo" aria-pressed="false">מוצע להדגמה</button></div>
-  <div id="eqGrid">${equipmentCards()}</div>
+  <h2 class="sr-only">פריטי הציוד</h2><div id="eqGrid">${equipmentCards()}</div>
   <section class="panel" style="margin-top:24px"><h2>בטיחות, ניקוי וחיטוי</h2>${safetyHTML()}</section>`;
 }
 export function mount(root, _p, signal) {

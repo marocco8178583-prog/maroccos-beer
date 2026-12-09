@@ -25,13 +25,13 @@ const PANELS = {
     return `<h2>גרף צפיפות לפי תאריכים</h2><fieldset><legend>מתכונים להצגה</legend><div class="row">${rs.map((r, i) => `<label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" data-cr="${r.id}" ${i < 3 ? 'checked' : ''} style="width:24px;height:24px"> ${esc(r.name)}</label>`).join('')}</div>
       ${get().workshops.length ? `<div class="row">${get().workshops.map((w) => `<label style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" data-cw="${w.id}" style="width:24px;height:24px"> סדנה: ${esc(w.name)}</label>`).join('')}</div>` : ''}</fieldset>
       <p class="small muted">כל סדרה מוצגת על ציר התאריכים האמיתי שלה; כשמשווים אצוות מתקופות שונות הציר רחב.</p>
-      <div id="chartOut"></div><div class="tbl-wrap" id="stabOut"></div>`;
+      <div id="chartOut"></div><div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה" id="stabOut"></div>`;
   },
   scale: () => {
     const rs = allRecipes();
     return `<h2>התאמת נפח מתכון</h2>
       <p>המחשבון פועל רק למתכונים מלאים ומאומתים: כל הרכיבים בכמויות ודאיות, אין ממצאים פתוחים, והמדריך סימן את המתכון כמאומת והגדיר נפח בסיס (במצב מדריך ← מתכונים ואישורים).</p>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>מתכון</th><th>זמין?</th><th>סיבה</th></tr></thead><tbody>${rs.map((r) => { const s = scalable(r); return `<tr><td>${esc(r.name)}</td><td>${s.ok ? '<span class="badge ok">כן</span>' : '<span class="badge bad">לא</span>'}</td><td class="small">${s.ok ? 'נפח בסיס: ' + meta(r.id).baseVolumeL + ' ליטר' : esc(s.reasons.join(' · '))}</td></tr>`; }).join('')}</tbody></table></div>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><thead><tr><th>מתכון</th><th>זמין?</th><th>סיבה</th></tr></thead><tbody>${rs.map((r) => { const s = scalable(r); return `<tr><td>${esc(r.name)}</td><td>${s.ok ? '<span class="badge ok">כן</span>' : '<span class="badge bad">לא</span>'}</td><td class="small">${s.ok ? 'נפח בסיס: ' + meta(r.id).baseVolumeL + ' ליטר' : esc(s.reasons.join(' · '))}</td></tr>`; }).join('')}</tbody></table></div>
       ${rs.some((r) => scalable(r).ok) ? `<form id="scF" class="fields" style="align-items:end;margin-top:14px">
         <div><label class="f" for="scR">מתכון</label><select id="scR">${rs.filter((r) => scalable(r).ok).map((r) => `<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select></div>
         <div><label class="f" for="scV">נפח יעד (ליטר)</label><input id="scV" type="number" min="1" step="0.5" value="10" inputmode="decimal"></div></form><div id="scOut"></div>` : '<div class="alert warn" style="margin-top:14px"><strong>אין כרגע מתכון מאומת לחישוב</strong>אף מתכון לא עומד בתנאים. החישוב לא יוצג כדי לא להמציא כמויות.</div>'}`;

@@ -12,7 +12,7 @@ export function list() {
     <button class="btn sm" type="button" data-filter="all" aria-pressed="true">הכל</button>
     <button class="btn sec sm" type="button" data-filter="beer" aria-pressed="false">בירות</button>
     <button class="btn sec sm" type="button" data-filter="cider" aria-pressed="false">סיידרים</button></div>
-  <div class="grid" id="rgrid">${allRecipes().map((r) => `<div data-type="${r.type}">${recipeCard(r)}</div>`).join('')}</div>`;
+  <h2 class="sr-only">המתכונים</h2><div class="grid" id="rgrid">${allRecipes().map((r) => `<div data-type="${r.type}">${recipeCard(r)}</div>`).join('')}</div>`;
 }
 export function mountList(root, _p, signal) {
   root.addEventListener('click', (e) => {

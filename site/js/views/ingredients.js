@@ -31,7 +31,7 @@ export function render() {
   return `<div class="page-hero ph-ingredients"><h1>חומרי גלם</h1><p>כל חומרי הגלם שמופיעים במתכונים של Marocco's, לפי סוג. הכמויות לקוחות מקובץ המתכונים, וכמות שעדיין לא אומתה מסומנת.</p></div>
   <nav class="chips no-print" aria-label="קטגוריות">${CATS.filter(([k]) => cats[k].length).map(([k, n]) => `<a href="#/ingredients" data-jump="cat-${k}" class="chip-link">${n} <span>${cats[k].length}</span></a>`).join('')}</nav>
   ${CATS.filter(([k]) => cats[k].length).map(([k, n, , about]) => `<section class="panel" id="cat-${k}"><h2>${n}</h2><p class="muted">${esc(about)}</p>
-    <div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>חומר גלם</th><th>כמות</th><th>מתכון</th></tr></thead><tbody>
+    <div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלת ${n} — אפשר לגלול הצידה"><table class="tbl stack-sm"><thead><tr><th>חומר גלם</th><th>כמות</th><th>מתכון</th></tr></thead><tbody>
     ${cats[k].map(({ r, i }) => `<tr><td><b>${esc(i.name)}</b></td><td>${esc(i.quantity)}${qtyUnverified(i.quantity) ? ' ' + unv('דורש אישור') : ''}</td><td><a href="#/recipe/${r.id}">${esc(r.name)}</a>${r.draft ? ' <span class="badge photo">טיוטה</span>' : ''}</td></tr>`).join('')}
     </tbody></table></div></section>`).join('')}
   <div class="alert info"><strong>מתכונים בלי רשימת רכיבים</strong>רשימת הרכיבים של אמבר אייל ושל החיטה הבווארית טרם אומתה, ולכן הם לא מופיעים כאן. ההצעות שזוהו בצילומים מחכות לאישור במצב מדריך.</div>
