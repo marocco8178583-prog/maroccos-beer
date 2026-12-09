@@ -19,8 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **In repo, waiting for upload:** 1.5.16 (9.12.2026): the lineup card CTA ("למתכון ולמדידות") moved to the left of the card, away from the floating WhatsApp button that covered it on phones.
-- 1.5.15 (9.12.2026, live, deploy 6b196c33; all 117 SHELL files return 200 and match the repo): tap targets of at least 44px on phones (lineup flip buttons, beer/cider filters, "see all" links, footer backup link).
+- 1.5.16 (9.12.2026, live, deploy 6b196d30; all 117 SHELL files return 200 and match the repo): the lineup card CTA ("למתכון ולמדידות") moved to the left of the card, away from the floating WhatsApp button that covered it on phones.
+- 1.5.15 (9.12.2026, deploy 6b196c33; all 117 SHELL files return 200 and match the repo): tap targets of at least 44px on phones (lineup flip buttons, beer/cider filters, "see all" links, footer backup link).
 - 1.5.14 (9.12.2026, was live, deploy 6b196ae9; all 117 SHELL files return 200 and match the repo): the lineup cards also show the measured ABV (same calculation as the recipe page), marked "הערכת ביניים" until fermentation is proven stable. Includes 1.5.13.
 - 1.5.13 (9.12.2026, not uploaded on its own): accessibility fixes (axe: 3 findings to 0) and tapping a label flips it.
 - 1.5.12 (9.12.2026, deploy 6b1969cb; all 117 SHELL files return 200 and match the repo). The flip button on the "הבירות שלנו" cards moved below the label (on phones it hid label text). Includes 1.5.11.
