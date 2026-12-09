@@ -594,6 +594,7 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .beer-kind{color:color-mix(in srgb,var(--beer) 62%,#fff);font-weight:var(--fw-bold);letter-spacing:.04em}
 .beer-abv{background:var(--bg-4);border-radius:var(--radius-pill);padding:2px var(--space-2);color:var(--text)}
 .beer-taste{margin:0;font-weight:var(--fw-bold)}
+.beer-measured{margin:0;color:var(--text-2)}
 .beer-body p.small{margin:0}
 .beer-body .btn,.beer-body .badge{margin-top:auto;align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.beer-card{transition:none}.beer-card:hover{transform:none}}

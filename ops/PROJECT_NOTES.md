@@ -19,7 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **In repo, waiting for upload:** 1.5.13 (9.12.2026): accessibility fixes (axe: 3 findings to 0) and tapping a label flips it.
+- **In repo, waiting for upload:** 1.5.14 (9.12.2026): the lineup cards also show the measured ABV (same calculation as the recipe page), marked "הערכת ביניים" until fermentation is proven stable. Includes 1.5.13.
+- 1.5.13 (9.12.2026, not uploaded on its own): accessibility fixes (axe: 3 findings to 0) and tapping a label flips it.
 - 1.5.12 (9.12.2026, live, deploy 6b1969cb; all 117 SHELL files return 200 and match the repo). The flip button on the "הבירות שלנו" cards moved below the label (on phones it hid label text). Includes 1.5.11.
 - 1.5.11 (2.12.2026, never uploaded on its own). Home page "הבירות שלנו" section (`js/features/lineup.js`): label cards with a flip to the back, ABV from the label, and beer/cider filters.
 - 1.5.10 (2.12.2026, live). Print PDFs for the Belgian Blond labels (`assets/labels/print/`), with download buttons in the label dialog.
@@ -54,7 +55,8 @@
 3. A gift voucher for a workshop.
 4. A personal bottle label generator.
 5. An accessibility statement.
-6. Real testimonials. Use only real ones the owner provides.
+6. Real testimonials.
+- Done 9.12: measured ABV next to the label ABV on the lineup cards (1.5.14). Use only real ones the owner provides.
 
 ## Claude skills (`.claude/skills/`)
 - `site-check`: offline check of `site/` (SHELL files, node --check, imports, JSON). Script: `check.py`.

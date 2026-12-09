@@ -2,7 +2,8 @@
 // לכל כרטיס: התווית הקדמית על רקע בצבע הבירה, כפתור להפיכה לצד האחורי, שם, סגנון,
 // אחוז אלכוהול לפי התווית, תיאור קצר וקישור למתכון. מעל הכרטיסים: סינון בירות/סיידרים.
 import { esc } from '../util.js';
-import { allRecipes, STYLE } from '../data.js';
+import { allRecipes, STYLE, measurements, ogOf, stability } from '../data.js';
+import { safeAbv } from './abv-safe.js';
 import { BOTTLE_LABELS, labelSrc } from './carousel.js';
 
 // אחוז האלכוהול וטעם בקצרה — כפי שכתובים על התוויות שהבעלים שלח.
@@ -19,11 +20,21 @@ const INFO = {
   'mango-cider': { kind: 'cider', abv: '~7.0%', color: '#F59E0B', taste: 'מנגו טרופי, מתוק-חמצמץ' }
 };
 
+// האחוז שנמדד בפועל, באותו חישוב כמו בעמוד המתכון: OG מול המדידה האחרונה (1.5.14).
+// final=true רק כשהתסיסה הוכחה כיציבה; אחרת זו הערכת ביניים. null כשאין מספיק מדידות.
+export function measuredAbv(r) {
+  if (!r) return null;
+  const ms = measurements(r); const og = ogOf(ms); const after = ms.filter((m) => m !== og);
+  if (!og || !after.length) return null;
+  const a = safeAbv(og.sg, after[after.length - 1].sg);
+  return a.status === 'ok' ? { value: a.value, final: stability(ms).status === 'stable' } : null;
+}
+
 export function lineupItems() {
   const recipes = new Map(allRecipes().map((r) => [r.id, r]));
   return BOTTLE_LABELS.filter((l) => INFO[l.id]).map((l) => {
     const r = recipes.get(l.id);
-    return { ...l, ...INFO[l.id], name: r?.name || l.name, recipe: !!r, style: STYLE[l.id] || '' };
+    return { ...l, ...INFO[l.id], name: r?.name || l.name, recipe: !!r, style: STYLE[l.id] || '', measured: measuredAbv(r) };
   });
 }
 
@@ -47,7 +58,8 @@ export function lineupHTML() {
       </div>
       <button type="button" class="beer-flip" data-flip aria-pressed="false" aria-label="הצגת הצד האחורי של התווית — ${esc(it.name)}">↻ <span>הצד האחורי</span></button>
       <div class="beer-body">
-        <div class="beer-meta"><span class="beer-kind">${it.kind === 'beer' ? 'בירה' : 'סיידר'}</span><span class="beer-abv"><bdi dir="ltr">${esc(it.abv)}</bdi> אלכוהול</span></div>
+        <div class="beer-meta"><span class="beer-kind">${it.kind === 'beer' ? 'בירה' : 'סיידר'}</span><span class="beer-abv"><bdi dir="ltr">${esc(it.abv)}</bdi> בתווית</span></div>
+        ${it.measured ? `<p class="beer-measured small">נמדד באצווה: <bdi dir="ltr">≈ ${it.measured.value.toFixed(1)}%</bdi>${it.measured.final ? '' : ' <span class="muted">(הערכת ביניים)</span>'}</p>` : ''}
         <h3>${esc(it.name)} <small lang="en" dir="ltr">${esc(it.en)}</small></h3>
         <p class="beer-taste">${esc(it.taste)}</p>
         ${it.style ? `<p class="small muted">${esc(it.style)}</p>` : ''}
@@ -55,7 +67,7 @@ export function lineupHTML() {
       </div>
     </li>`).join('')}
   </ul>
-  <p class="small muted">אחוזי האלכוהול הם לפי התווית. הנתונים המדודים של כל אצווה מופיעים בעמוד המתכון.</p>
+  <p class="small muted">"בתווית" הוא האחוז שכתוב על התווית. "נמדד באצווה" מחושב מהמדידות, בקירוב, ולא כולל סוכר שמוסף לביקבוק. "הערכת ביניים": עוד אין שתי מדידות זהות שמוכיחות שהתסיסה הסתיימה. כל המדידות מופיעות בעמוד המתכון.</p>
 </section>`;
 }
 
