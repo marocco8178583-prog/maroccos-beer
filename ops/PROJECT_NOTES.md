@@ -14,12 +14,12 @@
 
 ## Deploying
 - Netlify is **not** linked to this repo. Deploys are a manual drag-and-drop of a zip of `site/` (Netlify > Deploys).
-- Claude's direct deploy (`npx @netlify/mcp --proxy-path`) is blocked by the permission classifier, so the owner uploads the zip.
+- Claude's direct deploy (`npx @netlify/mcp --proxy-path`, run from `site/`) worked on 9.12.2026 when the owner asked for it ("תפרסם עכשיו"). It used to be blocked; if it is blocked again, the owner uploads the zip.
 - After each upload, check that the live `sw.js` has the new `VERSION`.
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **In repo, waiting for upload:** 1.5.12 (9.12.2026). The flip button on the "הבירות שלנו" cards moved below the label (on phones it hid label text). Includes 1.5.11.
+- 1.5.12 (9.12.2026, live, deploy 6b1969cb; all 117 SHELL files return 200 and match the repo). The flip button on the "הבירות שלנו" cards moved below the label (on phones it hid label text). Includes 1.5.11.
 - 1.5.11 (2.12.2026, never uploaded on its own). Home page "הבירות שלנו" section (`js/features/lineup.js`): label cards with a flip to the back, ABV from the label, and beer/cider filters.
 - 1.5.10 (2.12.2026, live). Print PDFs for the Belgian Blond labels (`assets/labels/print/`), with download buttons in the label dialog.
 - 1.5.9 (deploy 6b0fe0c, 2.12.2026). All 116 SHELL files return 200 and match the repo; the service worker installs.
