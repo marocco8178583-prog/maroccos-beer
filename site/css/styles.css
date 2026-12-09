@@ -584,7 +584,7 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .beer-label img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
 .beer-label img[hidden]{display:none}
 .beer-label{cursor:pointer}
-.beer-flip{align-self:center;margin-top:var(--space-2);appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 var(--space-3);border:1px solid var(--line-2);border-radius:var(--radius-pill);background:var(--bg-3,var(--bg-2));color:var(--text);font:inherit;font-size:var(--fs-xs);cursor:pointer}
+.beer-flip{align-self:center;margin-top:var(--space-2);appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 var(--space-3);border:1px solid var(--line-2);border-radius:var(--radius-pill);background:var(--bg-3,var(--bg-2));color:var(--text);font:inherit;font-size:var(--fs-xs);cursor:pointer}
 .beer-flip:hover{border-color:var(--beer)}
 .beer-flip:focus-visible{outline:none;box-shadow:var(--focus)}
 .beer-body{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) var(--space-4) var(--space-4);flex:1}
@@ -602,5 +602,7 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
   .lineup-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:var(--space-2);scrollbar-width:thin}
   .beer-card{scroll-snap-align:start}
   .beer-card:hover{transform:none}
-  .lineup-filter .chip-btn{min-height:40px;padding:0 var(--space-3)}
+  .lineup-filter .chip-btn{min-height:var(--tap);padding:0 var(--space-3)}
 }
+/* Tap targets (1.5.15): section "see all" links and the footer backup link reach 44px */
+.spread > a,footer p.small a{display:inline-flex;align-items:center;min-height:var(--tap)}
