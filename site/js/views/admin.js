@@ -46,7 +46,7 @@ const P = {
       <div><label class="f" for="nwD">תאריך</label><input id="nwD" type="date" value="${todayISO()}" required></div>
       <div><label class="f" for="nwR">מתכון</label><select id="nwR">${recipeOpts()}</select></div>
       <div><button class="btn" type="submit">יצירה</button></div></form></section>
-    <section class="panel"><h2>סדנאות (${ws.length})</h2>${ws.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>סדנה</th><th>תאריך</th><th>מתכון</th><th>משתתפים</th><th>מצב תסיסה</th><th></th></tr></thead><tbody>
+    <section class="panel"><h2>סדנאות (${ws.length})</h2>${ws.length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><thead><tr><th>סדנה</th><th>תאריך</th><th>מתכון</th><th>משתתפים</th><th>מצב תסיסה</th><th></th></tr></thead><tbody>
       ${ws.map((w) => { const st = stability(w.measurements || []); const [c, l] = STAB_BADGE[st.status]; return `<tr><td><b>${esc(w.name)}</b></td><td>${fmtDate(w.date)}</td><td>${esc(recipe(w.recipeId)?.name || '—')}</td><td>${w.participants.length}</td><td>${(w.measurements || []).length ? `<span class="badge ${c}">${l}</span>` : '—'}</td><td><a class="btn sm" href="#/admin/workshops/${w.id}">ניהול</a></td></tr>`; }).join('')}
       </tbody></table></div>` : '<p class="muted">עוד אין סדנאות. צרו סדנה ראשונה למעלה.</p>'}</section>`;
   },
@@ -56,7 +56,7 @@ const P = {
       const m = meta(r.id), fs = findingsFor(r.id), sc = scalable(r);
       const extra = (m.extraMeasurements || []);
       return `<section class="panel" id="r-${r.id}"><div class="spread"><h2 style="margin:0">${esc(r.name)} ${typeBadge(r)} ${r.draft ? '<span class="badge photo">טיוטה</span>' : ''}</h2><a class="btn sec sm" href="#/recipe/${r.id}">לדף המתכון</a></div>
-        ${fs.length ? `<h3>ממצאים ואישורים</h3><div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>שדה</th><th>ערכים</th><th>מקור</th><th>החלטה</th></tr></thead><tbody>${fs.map((f) => {
+        ${fs.length ? `<h3>ממצאים ואישורים</h3><div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl stack-sm"><thead><tr><th>שדה</th><th>ערכים</th><th>מקור</th><th>החלטה</th></tr></thead><tbody>${fs.map((f) => {
           const s = findingState(f.id);
           return `<tr><td><b>${esc(f.field)}</b><div class="small muted">${esc(f.text)}</div></td><td>${f.options.map((o) => `<div>• ${esc(o)}</div>`).join('')}${f.all ? '<div class="small muted">אישור כמקשה אחת</div>' : f.options.length > 1 ? '<div class="small muted">בחרו ערך אחד</div>' : ''}</td><td class="small">${esc(f.source)}</td>
           <td style="min-width:200px">${s ? `<span class="badge ${s.status === 'approved' ? 'ok' : 'bad'}">${s.status === 'approved' ? 'אושר' : 'נדחה'}</span>${s.choice ? `<div class="small">${esc(s.choice)}</div>` : ''}<div class="small muted">${new Date(s.at).toLocaleString('he-IL')}</div><button class="btn sec sm" type="button" data-act="fReset" data-id="${f.id}">ביטול החלטה</button>`
@@ -78,7 +78,7 @@ const P = {
   inventory() {
     const inv = get().inventory;
     return `<section class="panel"><h2>מלאי ציוד</h2><p class="small muted">ערכי ההתחלה לקוחים מרשימת "ציוד שברשותי" (IMG_1019). פריטים שמסומנים "מוצע להדגמה" אינם במלאי.</p>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>פריט</th><th>כמות</th><th>מקור</th></tr></thead><tbody>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><thead><tr><th>פריט</th><th>כמות</th><th>מקור</th></tr></thead><tbody>
       ${D.equipment.flatMap((e) => e.stock.map((s) => { const q = inv[s.key] ?? s.qty; return `<tr><td>${esc(s.label)}<div class="small muted">${esc(e.name)}</div></td><td style="width:140px"><input type="number" min="0" data-inv="${s.key}" value="${q}" aria-label="כמות ${esc(s.label)}"></td><td>${q === 0 ? '<span class="badge bad">אזל</span>' : inv[s.key] !== undefined && inv[s.key] !== s.qty ? '<span class="badge info">עודכן</span>' : '<span class="badge">IMG_1019</span>'}</td></tr>`; })).join('')}
       </tbody></table></div><button class="btn sec sm" type="button" data-act="invReset" style="margin-top:10px">איפוס לערכי הרשימה</button>
       <h3 style="margin-top:18px">פריטים מוצעים להדגמה (לא במלאי)</h3><ul>${D.equipment.filter((e) => e.sources.includes('demo')).map((e) => `<li>${esc(e.name)} — <span class="small muted">${esc(e.owned)}</span></li>`).join('')}</ul></section>`;
@@ -89,7 +89,7 @@ const P = {
     return `<section class="panel"><h2>צילומי המקור (${D.photos.length})</h2>
       <p class="small muted">התמונות נשמרות כקבצים בתיקיית <code>assets/photos</code> (מקור + חיתוך ללא ממשק הטלפון) ולא כ-base64 בקוד. כאן אפשר לשנות שיוך למתכון ולשלב, לערוך טקסט חלופי בעברית ולהסתיר תמונה.</p>
       <div class="row"><button class="btn sec sm" type="button" data-act="verify">בדיקת תקינות קבצים (SHA-256)</button><span id="verifyOut" class="small" aria-live="polite"></span></div>
-      <div class="tbl-wrap" style="margin-top:10px"><table class="tbl stack-sm"><thead><tr><th>תמונה</th><th>שיוך</th><th>טקסט חלופי</th></tr></thead><tbody>
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה" style="margin-top:10px"><table class="tbl stack-sm"><thead><tr><th>תמונה</th><th>שיוך</th><th>טקסט חלופי</th></tr></thead><tbody>
       ${D.photos.map((p0) => { const p = photo(p0.id); return `<tr id="ph-${p.id}"><td style="width:110px"><img src="${p.src}" alt="" loading="lazy" style="width:96px;height:120px;object-fit:cover;border-radius:8px" data-zoom="${p.id}"><div class="small"><b>${esc(p.id)}</b></div><div class="small muted">${esc(p.kind)}${p.crop ? ' · חתוך' : ' · מקור בלבד'}</div></td>
         <td style="min-width:180px"><label class="small">מתכון<select data-pm="recipe" data-id="${p.id}"><option value="">—</option>${recipeOpts(p.recipe)}</select></label>
           <label class="small">שלב<select data-pm="step" data-id="${p.id}">${STEPS.map(([k, n]) => `<option value="${k}" ${k === (p.step || '') ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -100,7 +100,7 @@ const P = {
       <p class="small muted">נשמרות כקבצים ב-IndexedDB של הדפדפן. הגיבוי ל-JSON כולל את הפרטים בלבד, לא את הקבצים.</p>
       <div class="fields" style="align-items:end"><div><label class="f" for="upR">שיוך למתכון</label><select id="upR"><option value="">—</option>${recipeOpts()}</select></div>
         <div><label class="btn" for="upF" style="cursor:pointer">📷 העלאת תמונות</label><input id="upF" type="file" accept="image/*" multiple class="sr-only"></div></div>
-      ${ups.length ? `<div class="tbl-wrap"><table class="tbl"><tbody>${ups.map((u, i) => `<tr><td style="width:110px"><img data-upload="${u.id}" alt="${esc(u.alt)}" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></td><td><textarea data-ualt="${i}" aria-label="טקסט חלופי">${esc(u.alt)}</textarea><div class="small muted">${esc(recipe(u.recipe)?.name || '')} ${u.workshopId ? '· ' + esc(W(u.workshopId)?.name || '') : ''}</div></td><td><button class="btn sec sm" type="button" data-act="delUp" data-i="${i}">מחיקה</button></td></tr>`).join('')}</tbody></table></div>` : ''}</section>`;
+      ${ups.length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><tbody>${ups.map((u, i) => `<tr><td style="width:110px"><img data-upload="${u.id}" alt="${esc(u.alt)}" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></td><td><textarea data-ualt="${i}" aria-label="טקסט חלופי">${esc(u.alt)}</textarea><div class="small muted">${esc(recipe(u.recipe)?.name || '')} ${u.workshopId ? '· ' + esc(W(u.workshopId)?.name || '') : ''}</div></td><td><button class="btn sec sm" type="button" data-act="delUp" data-i="${i}">מחיקה</button></td></tr>`).join('')}</tbody></table></div>` : ''}</section>`;
   },
 
   backup() {
@@ -142,7 +142,7 @@ function workshopEdit(w) {
 
   <section class="panel"><h2>משתתפים (${w.participants.length})</h2>
     <form id="addP" class="fields" style="align-items:end"><div><label class="f" for="pN">שם</label><input id="pN" type="text" required></div><div><label class="f" for="pC">טלפון / הערה</label><input id="pC" type="text"></div><div><button class="btn sm" type="submit">הוספה</button></div></form>
-    ${w.participants.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>שם</th><th>טלפון / הערה</th><th>הגיע/ה</th><th></th></tr></thead><tbody>${w.participants.map((p, i) => `<tr><td>${esc(p.name)}</td><td>${esc(p.contact || '')}</td><td><input type="checkbox" data-pres="${i}" ${p.present ? 'checked' : ''} aria-label="נוכחות ${esc(p.name)}" style="width:24px;height:24px"></td><td><button class="btn sec sm" type="button" data-act="delP" data-i="${i}">הסרה</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">אין משתתפים עדיין.</p>'}</section>
+    ${w.participants.length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><thead><tr><th>שם</th><th>טלפון / הערה</th><th>הגיע/ה</th><th></th></tr></thead><tbody>${w.participants.map((p, i) => `<tr><td>${esc(p.name)}</td><td>${esc(p.contact || '')}</td><td><input type="checkbox" data-pres="${i}" ${p.present ? 'checked' : ''} aria-label="נוכחות ${esc(p.name)}" style="width:24px;height:24px"></td><td><button class="btn sec sm" type="button" data-act="delP" data-i="${i}">הסרה</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">אין משתתפים עדיין.</p>'}</section>
 
   <section class="panel"><h2>מדידות OG / FG</h2>
     <form id="addM" class="fields" style="align-items:end"><div><label class="f" for="amD">תאריך</label><input id="amD" type="date" value="${todayISO()}" required></div><div><label class="f" for="amS">צפיפות</label><input id="amS" type="number" step="0.001" min="0.98" max="1.2" required inputmode="decimal" placeholder="1.050"></div><div><label class="f" for="amT">סוג</label><select id="amT"><option value="">ביניים</option><option value="OG">OG</option></select></div><div><label class="f" for="amN">הערה</label><input id="amN" type="text"></div><div><button class="btn sm" type="submit">הוספה</button></div></form>

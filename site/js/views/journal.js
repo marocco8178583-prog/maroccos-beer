@@ -100,7 +100,7 @@ export function mount(root, _p, signal) {
       const last = lastBatch();
       box.innerHTML = `${cloudForm()}
         <div class="row cloud-actions"><button class="btn sec sm" type="button" id="jcExport">ייצוא היומן בענן JSON</button>${last && cloud.some((c) => c.import_batch === last.id) ? `<button class="btn sec sm" type="button" id="jUndo">ביטול ההעברה האחרונה (${last.count})</button>` : ''}</div>
-        ${cloud.length ? `<div class="tbl-wrap"><table class="tbl"><caption class="sr-only">היומן בענן</caption><thead><tr><th scope="col">שם</th><th scope="col">תאריך</th><th scope="col">סגנון</th><th scope="col">נפח</th><th scope="col">OG</th><th scope="col">FG</th><th scope="col">ABV</th><th scope="col"><span class="sr-only">פעולות</span></th></tr></thead><tbody>
+        ${cloud.length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><caption class="sr-only">היומן בענן</caption><thead><tr><th scope="col">שם</th><th scope="col">תאריך</th><th scope="col">סגנון</th><th scope="col">נפח</th><th scope="col">OG</th><th scope="col">FG</th><th scope="col">ABV</th><th scope="col"><span class="sr-only">פעולות</span></th></tr></thead><tbody>
           ${cloud.map((c) => `<tr><td>${esc(c.title)}${c.notes ? `<div class="small muted">${esc(c.notes)}</div>` : ''}</td><td>${esc(c.started_at || '—')}</td><td>${esc(c.style || '—')}</td><td>${c.batch_volume_l == null ? '—' : esc(c.batch_volume_l) + ' ל׳'}</td><td>${sg(c.og)}</td><td>${sg(c.fg)}</td><td>${abvTxt(c.og == null ? null : Number(c.og), c.fg == null ? null : Number(c.fg))}</td>
             <td><div class="tbl-actions"><button class="btn sec sm" type="button" data-jedit="${esc(c.id)}">עריכה</button> <button class="btn sec sm" type="button" data-jdel="${esc(c.id)}">מחיקה</button></div></td></tr>`).join('')}</tbody></table></div>`
         : '<p class="muted">היומן בענן ריק.</p>'}`;
@@ -170,7 +170,7 @@ export function mount(root, _p, signal) {
     const d = openDialog(`<h2>העברת היומן המקומי לענן</h2>
       <ul><li>ביומן המקומי: <b>${local.length}</b> רשומות</li><li>יועברו: <b>${plan.rows.length}</b></li><li>כבר קיימות בענן (אותו שם ותאריך) ולא יועברו שוב: <b>${plan.dup.length}</b></li></ul>
       ${plan.dropped.length ? `<div class="alert warn"><strong>שימו לב</strong><ul>${plan.dropped.map((x) => `<li>${esc(x.entry.name || '(בלי שם)')}: ${esc(x.why)}</li>`).join('')}</ul></div>` : ''}
-      ${plan.rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>שם</th><th>תאריך</th><th>OG</th><th>FG</th></tr></thead><tbody>${plan.rows.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(r.started_at || '—')}</td><td>${sg(r.og)}</td><td>${sg(r.fg)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${plan.rows.length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><thead><tr><th>שם</th><th>תאריך</th><th>OG</th><th>FG</th></tr></thead><tbody>${plan.rows.map((r) => `<tr><td>${esc(r.title)}</td><td>${esc(r.started_at || '—')}</td><td>${sg(r.og)}</td><td>${sg(r.fg)}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <p class="small">היומן המקומי לא יימחק. אחרי ההעברה אפשר לבטל אותה בכפתור "ביטול ההעברה האחרונה".</p>
       <div id="jmMsg" hidden></div>
       <div class="row cloud-actions">${plan.rows.length ? '<button class="btn gold" type="button" id="jmGo">העברה</button>' : ''}<button class="btn sec" type="button" id="jmNo">סגירה</button></div>`, { label: 'העברת היומן לענן' });

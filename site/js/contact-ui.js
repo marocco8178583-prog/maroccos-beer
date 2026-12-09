@@ -27,7 +27,7 @@ export const activeSocials = (cfg = C) => SOCIAL.map((s) => ({ ...s, url: validS
 export function socialLinksHTML(cfg = C) {
   const list = activeSocials(cfg);
   if (!list.length) return '';
-  return `<ul class="social" aria-label="רשתות חברתיות">${list.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(cfg.businessName)} ב-${s.name} (נפתח בלשונית חדשה)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.icon}</svg><span>${s.name}</span></a></li>`).join('')}</ul>`;
+  return `<ul class="social" aria-label="רשתות חברתיות">${list.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${s.name} של ${esc(cfg.businessName)} (נפתח בלשונית חדשה)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.icon}</svg><span>${s.name}</span></a></li>`).join('')}</ul>`;
 }
 
 const ICON = {
@@ -40,7 +40,7 @@ export const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="no
 // שלושת כפתורי הפעולה (עמוד צור קשר)
 export const contactButtonsHTML = () => `<div class="contact-actions">
   <a class="btn gold big" href="${telHref()}">${icon('phone')}<span>התקשרו אלינו</span><small dir="ltr">${esc(C.phoneDisplay)}</small></a>
-  <a class="btn wa big" href="${waHref()}" target="_blank" rel="noopener noreferrer" aria-label="שלחו WhatsApp (נפתח בלשונית חדשה)">${icon('chat')}<span>שלחו WhatsApp</span><small dir="ltr">${esc(C.phoneDisplay)}</small></a>
+  <a class="btn wa big" href="${waHref()}" target="_blank" rel="noopener noreferrer">${icon('chat')}<span>שלחו WhatsApp </span><small dir="ltr">${esc(C.phoneDisplay)}</small><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
   <a class="btn sec big" href="${mailHref()}">${icon('mail')}<span>שלחו אימייל</span><small dir="ltr">${esc(C.email)}</small></a>
 </div>`;
 

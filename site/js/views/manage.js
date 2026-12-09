@@ -35,7 +35,7 @@ async function workshops(body, signal) {
       list = await api.select('workshops', { order: 'starts_at.desc' });
       seats = Object.fromEntries((list.length ? await api.rpc('workshop_seats', { p_ids: list.map((w) => w.id) }) : []).map((s) => [s.workshop_id, s]));
       if (signal.aborted) return;
-      body.innerHTML = `${wsForm()}<h2>כל הסדנאות</h2>${list.length ? `<div class="tbl-wrap"><table class="tbl"><caption class="sr-only">סדנאות</caption><thead><tr><th scope="col">סדנה</th><th scope="col">מועד</th><th scope="col">סטטוס</th><th scope="col">מקומות</th><th scope="col"><span class="sr-only">פעולות</span></th></tr></thead><tbody>
+      body.innerHTML = `${wsForm()}<h2>כל הסדנאות</h2>${list.length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><caption class="sr-only">סדנאות</caption><thead><tr><th scope="col">סדנה</th><th scope="col">מועד</th><th scope="col">סטטוס</th><th scope="col">מקומות</th><th scope="col"><span class="sr-only">פעולות</span></th></tr></thead><tbody>
         ${list.map((w) => { const s = seats[w.id] || { confirmed: 0, waitlist: 0 }; return `<tr><td><b>${esc(w.title)}</b>${w.location ? `<div class="small muted">${esc(w.location)}</div>` : ''}</td><td>${fmtDateTime(w.starts_at)}</td><td><span class="badge ${w.status === 'published' ? 'ok' : w.status === 'cancelled' ? 'bad' : ''}">${WS_STATUS[w.status]}</span></td>
           <td>${s.confirmed}/${w.capacity}${s.waitlist ? ` · ${s.waitlist} ממתינים` : ''}</td>
           <td><div class="tbl-actions"><button class="btn sec sm" type="button" data-wedit="${esc(w.id)}">עריכה</button> <button class="btn sec sm" type="button" data-watt="${esc(w.id)}">נרשמים</button></div></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="muted">עוד אין סדנאות.</p>'}<div id="mAtt"></div>`;
@@ -87,7 +87,7 @@ async function workshops(body, signal) {
         const rows = await api.rpc('admin_workshop_attendees', { p_workshop: at.dataset.watt });
         const st = { confirmed: 'מאושר', waitlist: 'ממתין', cancelled: 'ביטל' };
         box.innerHTML = `<section class="panel" aria-labelledby="attH"><h2 id="attH" tabindex="-1">נרשמים: ${esc(w.title)}</h2>
-          ${rows.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">שם</th><th scope="col">אימייל</th><th scope="col">טלפון</th><th scope="col">סטטוס</th><th scope="col">נרשם</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.display_name || '—')}</td><td dir="ltr">${esc(r.email)}</td><td dir="ltr">${esc(r.phone || '—')}</td><td>${st[r.status] || esc(r.status)}</td><td>${fmtDateTime(r.created_at)}</td></tr>`).join('')}</tbody></table></div>
+          ${rows.length ? `<div class="tbl-wrap" tabindex="0" role="region" aria-label="טבלה — אפשר לגלול הצידה"><table class="tbl"><thead><tr><th scope="col">שם</th><th scope="col">אימייל</th><th scope="col">טלפון</th><th scope="col">סטטוס</th><th scope="col">נרשם</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.display_name || '—')}</td><td dir="ltr">${esc(r.email)}</td><td dir="ltr">${esc(r.phone || '—')}</td><td>${st[r.status] || esc(r.status)}</td><td>${fmtDateTime(r.created_at)}</td></tr>`).join('')}</tbody></table></div>
           <button class="btn sec sm" type="button" id="attCsv">הורדת CSV</button>` : '<p class="muted">אין נרשמים עדיין.</p>'}
           <p class="small muted">המידע האישי של הנרשמים מיועד לתיאום הסדנה בלבד.</p></section>`;
         box.querySelector('#attH').focus();

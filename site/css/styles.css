@@ -207,6 +207,7 @@ legend{font-weight:var(--fw-bold);padding:0 var(--space-2);color:var(--text)}
 .file-btn:focus-within,label.btn:has(+ input.sr-only:focus-visible){box-shadow:var(--focus)}
 
 /* טבלאות */
+.tbl-wrap:focus-visible{outline:none;box-shadow:var(--focus)}
 .tbl-wrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--line)}
 .tbl{width:100%;border-collapse:collapse;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
 .tbl th,.tbl td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
@@ -607,3 +608,6 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 }
 /* Tap targets (1.5.15): section "see all" links and the footer backup link reach 44px */
 .spread > a,footer p.small a{display:inline-flex;align-items:center;min-height:var(--tap)}
+
+/* 1.5.17: room under the content so the floating WhatsApp button never covers the last lines on phones */
+@media (max-width:520px){main{padding-bottom:calc(var(--space-16) + 72px + env(safe-area-inset-bottom))}}
