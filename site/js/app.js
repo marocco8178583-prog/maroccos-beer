@@ -85,6 +85,7 @@ function route() {
   }
   const navKey = name === 'admin' && params[0] === 'settings' ? 'settings' : r.nav;
   $$('.nav a').forEach((a) => { if (a.dataset.r === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#navMoreW').classList.toggle('has-current', !!$('#navMore [aria-current="page"]'));
   document.title = `${r.title} · Marocco's Beer`;
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (same) window.scrollTo(0, y); else { window.scrollTo(0, 0); root.focus({ preventScroll: true }); }
@@ -148,6 +149,13 @@ mountContactChrome();
 initContactPopup();
 // כפתורי הדפסה (במקום onclick בתוך ה-HTML, כדי שמדיניות CSP תוכל לחסום סקריפטים מוטמעים)
 document.addEventListener('click', (e) => { if (e.target.closest('[data-print]')) window.print(); });
+// 1.5.18: the "עוד" (more) menu in the desktop nav
+const navMoreW = $('#navMoreW'), navMoreBtn = $('#navMoreBtn');
+function setNavMore(o) { navMoreW.classList.toggle('open', o); navMoreBtn.setAttribute('aria-expanded', String(o)); }
+navMoreBtn.addEventListener('click', () => setNavMore(!navMoreW.classList.contains('open')));
+document.addEventListener('click', (e) => { if (!e.target.closest('#navMoreW')) setNavMore(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navMoreW.classList.contains('open')) { setNavMore(false); navMoreBtn.focus(); } });
+navMoreW.addEventListener('click', (e) => { if (e.target.closest('a')) setNavMore(false); });
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
 $('#exitPresent').addEventListener('click', () => document.body.classList.remove('present'));
 document.addEventListener('keydown', (e) => {

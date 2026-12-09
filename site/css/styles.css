@@ -611,3 +611,20 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 
 /* 1.5.17: room under the content so the floating WhatsApp button never covers the last lines on phones */
 @media (max-width:520px){main{padding-bottom:calc(var(--space-16) + 72px + env(safe-area-inset-bottom))}}
+/* 1.5.18: desktop nav shows 5 main links + "עוד" (more) dropdown; on phones (hamburger menu) the list stays flat */
+.nav-more{position:relative;display:flex}
+.nav-more-btn{appearance:none;border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:var(--space-1) var(--space-3);border-radius:var(--radius-sm);color:var(--text-2);font-size:var(--fs-sm);cursor:pointer}
+.nav-more-btn svg{width:var(--icon);height:var(--icon)}
+.nav-more-btn:hover,.nav-more-btn[aria-expanded="true"]{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-more.has-current .nav-more-btn{color:var(--gold-2)}
+.nav-more-list{display:none;position:absolute;top:100%;inset-inline-end:0;min-width:220px;flex-direction:column;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-1);box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:50}
+.nav-more.open .nav-more-list{display:flex}
+@media (min-width:1181px){
+  .nav-more-list a{flex-direction:row;justify-content:flex-start;gap:var(--space-3);min-height:var(--tap)}
+  .nav-more-list a[aria-current="page"]::after{display:none}
+}
+@media (max-width:1180px){
+  .nav-more{display:contents}
+  .nav-more-btn{display:none}
+  .nav-more-list{display:contents}
+}
