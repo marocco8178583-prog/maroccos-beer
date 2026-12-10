@@ -86,6 +86,7 @@ function route() {
   const navKey = name === 'admin' && params[0] === 'settings' ? 'settings' : r.nav;
   $$('.nav a').forEach((a) => { if (a.dataset.r === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('#navMoreW').classList.toggle('has-current', !!$('#navMore [aria-current="page"]'));
+  $('#navMoreW').classList.remove('open'); $('#navMoreBtn').setAttribute('aria-expanded', 'false'); // 1.5.19: close "עוד" on every page change (also Back/Forward)
   document.title = `${r.title} · Marocco's Beer`;
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   if (same) window.scrollTo(0, y); else { window.scrollTo(0, 0); root.focus({ preventScroll: true }); }
@@ -156,6 +157,8 @@ navMoreBtn.addEventListener('click', () => setNavMore(!navMoreW.classList.contai
 document.addEventListener('click', (e) => { if (!e.target.closest('#navMoreW')) setNavMore(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navMoreW.classList.contains('open')) { setNavMore(false); navMoreBtn.focus(); } });
 navMoreW.addEventListener('click', (e) => { if (e.target.closest('a')) setNavMore(false); });
+// 1.5.19: close "עוד" when keyboard focus leaves it (Tab out)
+navMoreW.addEventListener('focusout', (e) => { if (!e.relatedTarget || !navMoreW.contains(e.relatedTarget)) setNavMore(false); });
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
 $('#exitPresent').addEventListener('click', () => document.body.classList.remove('present'));
 document.addEventListener('keydown', (e) => {
