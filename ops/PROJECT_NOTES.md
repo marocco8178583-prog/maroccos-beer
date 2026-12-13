@@ -19,8 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- 1.5.20 (13.12.2026, in repo, waiting for upload): clicking empty space inside the desktop "עוד" menu no longer closes it (the 1.5.19 focusout handler now ignores relatedTarget null). Found by the 13.12 daily check.
-- 1.5.19 (10.12.2026, live, deploy 6b1a421e via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; both fixes checked on the live site): the desktop "עוד" menu closes on every route change (incl. Back/Forward) and when keyboard focus leaves it (focusout). Found by the 10.12 daily check.
+- 1.5.20 (13.12.2026, live, deploy 6b1e9796 via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; menu checked on the live site): clicking empty space inside the desktop "עוד" menu no longer closes it (the 1.5.19 focusout handler now ignores relatedTarget null). Found by the 13.12 daily check.
+- 1.5.19 (10.12.2026, was live, deploy 6b1a421e via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; both fixes checked on the live site): the desktop "עוד" menu closes on every route change (incl. Back/Forward) and when keyboard focus leaves it (focusout). Found by the 10.12 daily check.
 - 1.5.17 (9.12.2026, live as part of 1.5.18): accessibility on all 25 pages (axe 0) and room under the content for the WhatsApp button on phones.
 - 1.5.16 (9.12.2026, live, deploy 6b196d30; all 117 SHELL files return 200 and match the repo): the lineup card CTA ("למתכון ולמדידות") moved to the left of the card, away from the floating WhatsApp button that covered it on phones.
 - 1.5.18 (9.12.2026, was live, deploy 6b19c10e; all 117 SHELL files return 200 and match the repo; nav checked in the browser on desktop and phone): desktop nav = 5 main links + an "עוד" dropdown (#navMoreW / #navMoreBtn / #navMore in index.html, handlers in js/app.js); on phones (≤1180px) the list is flat as before.
