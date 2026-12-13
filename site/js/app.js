@@ -158,7 +158,8 @@ document.addEventListener('click', (e) => { if (!e.target.closest('#navMoreW')) 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navMoreW.classList.contains('open')) { setNavMore(false); navMoreBtn.focus(); } });
 navMoreW.addEventListener('click', (e) => { if (e.target.closest('a')) setNavMore(false); });
 // 1.5.19: close "עוד" when keyboard focus leaves it (Tab out)
-navMoreW.addEventListener('focusout', (e) => { if (!e.relatedTarget || !navMoreW.contains(e.relatedTarget)) setNavMore(false); });
+// 1.5.20: only when focus moves to another element outside it; a click on empty space inside (relatedTarget null) keeps it open, outside clicks are handled by the document click handler
+navMoreW.addEventListener('focusout', (e) => { if (e.relatedTarget && !navMoreW.contains(e.relatedTarget)) setNavMore(false); });
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
 $('#exitPresent').addEventListener('click', () => document.body.classList.remove('present'));
 document.addEventListener('keydown', (e) => {
