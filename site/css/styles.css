@@ -536,6 +536,8 @@ label.check input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:v
 .cp-actions .btn svg{width:20px;height:20px}
 body.cp-open .wa-fab{display:none}
 body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inset-bottom))}
+/* 1.5.21 — בטלפון ההודעה קטנה: בלי משפט ההסבר ובלי הכפתור לעמוד צור קשר (נמצא בתפריט), שני כפתורים בשורה אחת */
+@media (max-width:600px){.contact-popup{inset-inline:var(--space-3);bottom:calc(var(--space-3) + env(safe-area-inset-bottom))}.cp-card{padding:var(--space-2) var(--space-3) var(--space-3)}.cp-card h2{font-size:1rem;margin:0 0 var(--space-2);line-height:var(--tap)}.cp-card p{display:none}.cp-close{top:var(--space-1)}.cp-actions{flex-wrap:nowrap}.cp-actions .btn{flex:1 1 0;min-height:var(--tap);height:var(--tap)}.cp-actions .btn.sec{display:none}}
 @keyframes cpIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cp-card{animation:none}}
 
