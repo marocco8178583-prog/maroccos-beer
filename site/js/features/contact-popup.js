@@ -3,6 +3,8 @@
 import { SITE_CONTACT as C, WHATSAPP_MESSAGE } from '../site-config.js';
 import { telHref, waHref, icon } from '../contact-ui.js';
 import { esc } from '../util.js';
+import * as api from '../backend/supa.js';
+import { fetchNextWorkshop, nextLineHTML } from './next-workshop.js';
 
 export const POPUP_DELAY_MS = 20000;
 const KEY = 'mb-contact-popup-shown';
@@ -30,7 +32,20 @@ export function popupHTML() {
   </div></div>`;
 }
 
-export function showPopup(doc = document) {
+// 1.5.22: אחרי שהחלון מופיע מביאים את הסדנה הקרובה ומוסיפים שורה עם התאריך והמקומות הפנויים.
+// אם אין סדנה פתוחה או שאין חיבור — החלון נשאר כמו שהיה.
+export function addNextLine(el, w, onGo) {
+  const html = nextLineHTML(w);
+  if (!html || !el.isConnected || el.querySelector('.cp-next')) return false;
+  const actions = el.querySelector('.cp-actions'); if (!actions) return false;
+  actions.insertAdjacentHTML('beforebegin', html);
+  const a = el.querySelector('.cp-next');
+  if (onGo) a.addEventListener('click', () => setTimeout(onGo, 0));
+  el.setAttribute('aria-describedby', 'cpNext cpDesc');
+  return true;
+}
+
+export function showPopup(doc = document, { loadNext = (signal) => fetchNextWorkshop(api, { signal }) } = {}) {
   if (doc.getElementById('contactPopup')) return null;
   const el = doc.createElement('div');
   el.id = 'contactPopup'; el.className = 'contact-popup no-print';
@@ -41,7 +56,9 @@ export function showPopup(doc = document) {
   // פוקוס: נכנס לחלון רק אם המשתמש לא באמצע הקלדה, וחוזר למקום הקודם בסגירה
   const prev = doc.activeElement;
   const typing = prev && prev !== doc.body && /^(INPUT|TEXTAREA|SELECT)$/.test(prev.tagName);
+  const ac = typeof AbortController === 'function' ? new AbortController() : null;
   const close = () => {
+    if (ac) ac.abort();
     const hadFocus = el.contains(doc.activeElement);
     el.remove(); doc.removeEventListener('keydown', onKey); win.removeEventListener('hashchange', onRoute); doc.body.classList.remove('cp-open');
     if (hadFocus && prev && prev.isConnected && typeof prev.focus === 'function') { try { prev.focus(); } catch { /* */ } }
@@ -56,6 +73,10 @@ export function showPopup(doc = document) {
   doc.body.appendChild(el); doc.body.classList.add('cp-open');
   if (!typing) { try { el.querySelector('.cp-close').focus({ preventScroll: true }); } catch { /* */ } }
   markSeen();
+  if (loadNext) {
+    const t = win.setTimeout(() => { if (ac) ac.abort(); }, 8000);
+    Promise.resolve().then(() => loadNext(ac && ac.signal)).then((w) => addNextLine(el, w, close)).catch(() => { /* בלי שורת סדנה */ }).finally(() => win.clearTimeout(t));
+  }
   return el;
 }
 

@@ -1,6 +1,6 @@
 // Service Worker — עבודה לא מקוונת אחרי הביקור הראשון.
 // צילומי המסך המקוריים נשמרים במטמון רק כשנצפים (לא מראש), כדי לחסוך מקום בנייד.
-const VERSION = 'mb-v1.5.21';
+const VERSION = 'mb-v1.5.22';
 const SHELL = [
   'js/features/carousel.js',
   'js/features/lineup.js',
@@ -13,7 +13,7 @@ const SHELL = [
   'assets/labels/apple-cider-front.webp',
   'assets/labels/cherry-cider-front.webp',
   'assets/labels/mango-cider-front.webp',
-  'js/features/contact-popup.js', 'js/features/workshop-info.js',
+  'js/features/contact-popup.js', 'js/features/workshop-info.js', 'js/features/next-workshop.js',
   'js/site-config.js',
   'js/contact-ui.js',
   'js/views/contact.js',

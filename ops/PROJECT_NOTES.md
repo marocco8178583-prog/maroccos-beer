@@ -19,7 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- 1.5.21 (13.12.2026, live, deploy 6b1e986b via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; popup measured on the live site): on phones (≤600px) the contact popup is compact (title + WhatsApp/call in one row; description and the contact-page button hidden): 18–21% of the screen instead of 34–58%.
+- 1.5.22 (14.12.2026, in repo, upload in progress): the contact popup shows the next published workshop (date, time, free seats; link to #/events), fetched without the user token (`js/features/next-workshop.js`); no line when there is none or Supabase fails. The events page has an "הוסיפו ליומן" button per non-cancelled workshop (.ics, alarms 1 day and 2 hours before). Tested locally with mocked Supabase; on phones the popup is 25% of the screen when the line shows (18% without).
+- 1.5.21 (13.12.2026, was live, deploy 6b1e986b via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; popup measured on the live site): on phones (≤600px) the contact popup is compact (title + WhatsApp/call in one row; description and the contact-page button hidden): 18–21% of the screen instead of 34–58%.
 - 1.5.20 (13.12.2026, was live, deploy 6b1e9796 via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; menu checked on the live site): clicking empty space inside the desktop "עוד" menu no longer closes it (the 1.5.19 focusout handler now ignores relatedTarget null). Found by the 13.12 daily check.
 - 1.5.19 (10.12.2026, was live, deploy 6b1a421e via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; both fixes checked on the live site): the desktop "עוד" menu closes on every route change (incl. Back/Forward) and when keyboard focus leaves it (focusout). Found by the 10.12 daily check.
 - 1.5.17 (9.12.2026, live as part of 1.5.18): accessibility on all 25 pages (axe 0) and room under the content for the WhatsApp button on phones.
@@ -57,6 +58,7 @@
 - The ERR_TUNNEL errors in headless tests come from Supabase being blocked in the sandbox. They are not a site bug.
 
 ## Upgrade ideas (not built yet, by value)
+- Done 14.12 (1.5.22): next workshop date in the popup; add-to-calendar on the events page.
 1. A "My beer" page for each participant after the workshop, with measurement and bottling reminders.
 2. A QR code on the label or printout that opens the recipe page.
 3. A gift voucher for a workshop.
