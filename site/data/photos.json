@@ -47,6 +47,7 @@
     {"id": "IMG_1049", "file": "IMG_1049.jpeg", "crop": "IMG_1049.jpg", "kind": "result", "recipe": "amber-ale", "step": "summary", "equipment": ["glasses"], "alt": "כוס בירת אמבר אייל בצבע נחושת עם ראש קצף"},
     {"id": "IMG_1050", "file": "IMG_1050.jpeg", "crop": "IMG_1050.jpg", "kind": "process", "recipe": "amber-ale", "step": "ferment", "equipment": ["fermenter", "thermometer"], "alt": "מכל תסיסה עם נשם ומדבקת מדחום, אמבר אייל בתסיסה"},
     {"id": "IMG_1051", "file": "IMG_1051.jpeg", "crop": "IMG_1051.jpg", "kind": "process", "recipe": "amber-ale", "step": "bottle", "equipment": ["bottles"], "alt": "בקבוקי אמבר אייל סגורים בפקקים אדומים ליד קערה אדומה"},
-    {"id": "IMG_1052", "file": "IMG_1052.jpeg", "crop": null, "kind": "process", "recipe": "amber-ale", "alt": "בקבוק עם פקק מתקפל מלא אמבר אייל ליד מכל תסיסה", "use": "החלק התחתון מוסתר בממשק; לא מוצג"}
+    {"id": "IMG_1052", "file": "IMG_1052.jpeg", "crop": null, "kind": "process", "recipe": "amber-ale", "alt": "בקבוק עם פקק מתקפל מלא אמבר אייל ליד מכל תסיסה", "use": "החלק התחתון מוסתר בממשק; לא מוצג"},
+    {"id": "IMG_20261214", "file": "IMG_20261214.jpeg", "crop": "IMG_20261214.jpg", "kind": "process", "recipe": "cherry-cider", "step": "bottle", "equipment": ["bottles"], "alt": "58 בקבוקי סיידר דובדבנים סגורים בפקקי כתר שחורים על שולחן עץ, ביום הביקבוק"}
   ]
 }

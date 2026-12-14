@@ -1,6 +1,6 @@
 // Service Worker — עבודה לא מקוונת אחרי הביקור הראשון.
 // צילומי המסך המקוריים נשמרים במטמון רק כשנצפים (לא מראש), כדי לחסוך מקום בנייד.
-const VERSION = 'mb-v1.5.22';
+const VERSION = 'mb-v1.5.23';
 const SHELL = [
   'js/features/carousel.js',
   'js/features/lineup.js',
@@ -117,7 +117,8 @@ const SHELL = [
 "assets/photos/crops/IMG_1045.jpg",
 "assets/photos/crops/IMG_1049.jpg",
 "assets/photos/crops/IMG_1050.jpg",
-"assets/photos/crops/IMG_1051.jpg"
+"assets/photos/crops/IMG_1051.jpg",
+"assets/photos/crops/IMG_20261214.jpg"
 ];
 // גופן Heebo (מקומי). נשמר במטמון בנפרד: אם קובץ חסר, ההתקנה לא נכשלת והאתר עובר לגופן הגיבוי.
 const FONTS = ['assets/fonts/heebo-hebrew-wght-normal.woff2', 'assets/fonts/heebo-latin-wght-normal.woff2'];

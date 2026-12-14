@@ -19,6 +19,7 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
+- 1.5.23 (14.12.2026, in repo, waiting for upload): cherry-cider bottled 14.12 — FG 1.012, 58 bottles, ABV 7.61% before priming; bottling photo IMG_20261214 (recipe cherry-cider, step bottle).
 - 1.5.22 (14.12.2026, live, deploy 6b1f9e31 via Claude's direct deploy; all 118 SHELL files return 200 and match the repo; popup line and .ics checked on the live site with mocked Supabase data — real data not reachable from the cloud): the contact popup shows the next published workshop (date, time, free seats; link to #/events), fetched without the user token (`js/features/next-workshop.js`); no line when there is none or Supabase fails. The events page has an "הוסיפו ליומן" button per non-cancelled workshop (.ics, alarms 1 day and 2 hours before). Tested locally with mocked Supabase; on phones the popup is 25% of the screen when the line shows (18% without).
 - 1.5.21 (13.12.2026, was live, deploy 6b1e986b via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; popup measured on the live site): on phones (≤600px) the contact popup is compact (title + WhatsApp/call in one row; description and the contact-page button hidden): 18–21% of the screen instead of 34–58%.
 - 1.5.20 (13.12.2026, was live, deploy 6b1e9796 via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; menu checked on the live site): clicking empty space inside the desktop "עוד" menu no longer closes it (the 1.5.19 focusout handler now ignores relatedTarget null). Found by the 13.12 daily check.
@@ -43,6 +44,9 @@
   - The measured OG 1.040 is far below the kit's 1.080 and needs to be checked.
   - The label says 6.6% while the kit says ~8%.
   - The kit gives no priming amount.
+- cherry-cider (bottled 14.12, 58 bottles, FG 1.012):
+  - Priming sugar amount not given yet.
+  - Measured ABV 7.61% (before priming) vs 9.2% on the label (INFO in lineup.js).
 - The brew-day photos IPA_20261201_1 and IPA_20261201_2 were lost with the 1.5.7 zip. They can be added again if the owner sends them.
 - The owner's folder: the file `תוויות/American_IPA_Back.png` actually contains the Amber Ale back label. The site's label is fine.
 - ABV and taste notes in `js/features/lineup.js` (INFO) are copied from the labels. Update them there if a label changes.
