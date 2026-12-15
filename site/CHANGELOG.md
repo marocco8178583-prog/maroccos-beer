@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.5.25 — 15.12.2026 (ביקבוק האמריקן IPA)
+- data/recipes.json: אמריקן IPA — תאריך ביקבוק 15.12.2026, 63 בקבוקים. מדידת FG וכמות הסוכר לביקבוק עדיין לא נמסרו, ולכן אין אחוז אלכוהול מחושב.
+- sw.js: VERSION mb-v1.5.25.
+
 ## 1.5.24 — 15.12.2026 (תמונת בקבוקי האמריקן IPA)
 - data/photos.json, data/photos_manifest.json, assets/photos: תמונת בקבוקי האמריקן IPA המתויגים ביום הביקבוק (IPA_20261215), משויכת לאמריקן IPA, שלב ביקבוק.
 - sw.js: VERSION mb-v1.5.24, crops/IPA_20261215.jpg נוסף ל-SHELL.
