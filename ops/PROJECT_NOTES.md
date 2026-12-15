@@ -19,8 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- 1.5.25 (15.12.2026, in repo, waiting for upload): american-ipa bottled 15.12 — 63 bottles. No FG reading or priming amount given, so no ABV.
-- 1.5.24 (15.12.2026, live, deploy 6b214f7a via Claude's direct deploy; includes 1.5.23; new files checked 200 and match the repo): American IPA bottling photo IPA_20261215 (recipe american-ipa, step bottle). 
+- 1.5.25 (15.12.2026, live, deploy 6b215203 via Claude's direct deploy): american-ipa bottled 15.12 — 63 bottles. No FG reading or priming amount given, so no ABV.
+- 1.5.24 (15.12.2026, was live, deploy 6b214f7a via Claude's direct deploy; includes 1.5.23; new files checked 200 and match the repo): American IPA bottling photo IPA_20261215 (recipe american-ipa, step bottle). 
 - 1.5.23 (14.12.2026, uploaded with 1.5.24): cherry-cider bottled 14.12 — FG 1.012, 58 bottles, ABV 7.61% before priming; bottling photo IMG_20261214 (recipe cherry-cider, step bottle).
 - 1.5.22 (14.12.2026, live, deploy 6b1f9e31 via Claude's direct deploy; all 118 SHELL files return 200 and match the repo; popup line and .ics checked on the live site with mocked Supabase data — real data not reachable from the cloud): the contact popup shows the next published workshop (date, time, free seats; link to #/events), fetched without the user token (`js/features/next-workshop.js`); no line when there is none or Supabase fails. The events page has an "הוסיפו ליומן" button per non-cancelled workshop (.ics, alarms 1 day and 2 hours before). Tested locally with mocked Supabase; on phones the popup is 25% of the screen when the line shows (18% without).
 - 1.5.21 (13.12.2026, was live, deploy 6b1e986b via Claude's direct deploy; all 117 SHELL files return 200 and match the repo; popup measured on the live site): on phones (≤600px) the contact popup is compact (title + WhatsApp/call in one row; description and the contact-page button hidden): 18–21% of the screen instead of 34–58%.
@@ -46,7 +46,7 @@
   - The measured OG 1.040 is far below the kit's 1.080 and needs to be checked.
   - The label says 6.6% while the kit says ~8%.
   - The kit gives no priming amount.
-  - Bottled 15.12 (63 bottles) with no FG reading; ask the owner for FG and priming sugar.
+  - Bottled 15.12 (63 bottles) with no FG reading; ask the owner for FG and priming sugar. On 15.12 the owner wrote 'started 1.040, finished 1.098' — FG above OG is impossible, so it was not entered; asked to recheck.
 - cherry-cider (bottled 14.12, 58 bottles, FG 1.012):
   - Priming sugar amount not given yet.
   - Measured ABV 7.61% (before priming) vs 9.2% on the label (INFO in lineup.js).
