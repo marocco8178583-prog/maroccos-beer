@@ -73,7 +73,7 @@ function route() {
   if (!r) {
     root.innerHTML = `<h1>העמוד לא נמצא</h1><p><a href="#/">לדף הבית</a></p>`; lastHash = hash;
     $$('.nav a').forEach((a) => a.removeAttribute('aria-current'));
-    $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+    setMenu(false);
     return;
   }
   try {
@@ -88,10 +88,11 @@ function route() {
   $('#navMoreW').classList.toggle('has-current', !!$('#navMore [aria-current="page"]'));
   $('#navMoreW').classList.remove('open'); $('#navMoreBtn').setAttribute('aria-expanded', 'false'); // 1.5.19: close "עוד" on every page change (also Back/Forward)
   document.title = `${r.title} · Marocco's Beer`;
-  $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+  setMenu(false);
   if (same) window.scrollTo(0, y); else { window.scrollTo(0, 0); root.focus({ preventScroll: true }); }
   lastHash = hash;
-  if (!/^#\/(login|signup|forgot-password|reset-password)/.test(hash)) update((s) => { s.ui.lastRoute = hash; });
+  // 1.5.26: save only when the page changed (a save on every render ping-ponged between two open tabs)
+  if (!/^#\/(login|signup|forgot-password|reset-password)/.test(hash) && get().ui.lastRoute !== hash) update((s) => { s.ui.lastRoute = hash; });
 }
 
 async function boot() {
@@ -160,7 +161,15 @@ navMoreW.addEventListener('click', (e) => { if (e.target.closest('a')) setNavMor
 // 1.5.19: close "עוד" when keyboard focus leaves it (Tab out)
 // 1.5.20: only when focus moves to another element outside it; a click on empty space inside (relatedTarget null) keeps it open, outside clicks are handled by the document click handler
 navMoreW.addEventListener('focusout', (e) => { if (e.relatedTarget && !navMoreW.contains(e.relatedTarget)) setNavMore(false); });
-$('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
+// 1.5.26: the phone menu (☰) closes with Escape and with a tap outside it, and its button shows ✕ while it is open
+function setMenu(o) { const b = $('#menuBtn'); $('#nav').classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? '✕' : '☰'; }
+$('#menuBtn').addEventListener('click', () => setMenu(!$('#nav').classList.contains('open')));
+document.addEventListener('click', (e) => { if ($('#nav').classList.contains('open') && !e.target.closest('#nav, #menuBtn')) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  // a popup or dialog that is open closes first
+  if (e.key !== 'Escape' || !$('#nav').classList.contains('open') || document.body.classList.contains('cp-open') || document.querySelector('dialog[open]')) return;
+  setMenu(false); $('#menuBtn').focus();
+});
 $('#exitPresent').addEventListener('click', () => document.body.classList.remove('present'));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.body.classList.contains('present') && !document.querySelector('dialog[open]')) document.body.classList.remove('present');

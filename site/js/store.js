@@ -112,6 +112,7 @@ window.addEventListener('pagehide', () => flush());
 // שתי לשוניות פתוחות: כשלשונית אחרת שומרת, טוענים את המצב שלה במקום לדרוס אותו בשמירה הבאה
 window.addEventListener('storage', (e) => {
   if (e.key !== KEY || !e.newValue) return;
-  try { const parsed = JSON.parse(e.newValue); clearTimeout(saveTimer); state = merge(defaults(), parsed); subs.forEach((f) => f(state)); window.dispatchEvent(new Event('hashchange')); }
+  // 1.5.26: lastRoute belongs to this tab. Taking the other tab's value made both tabs rewrite it on every render, so two open tabs re-rendered each other endlessly (about 4 times a second).
+  try { const parsed = JSON.parse(e.newValue); clearTimeout(saveTimer); const mine = state && state.ui && state.ui.lastRoute; state = merge(defaults(), parsed); if (mine) state.ui.lastRoute = mine; subs.forEach((f) => f(state)); window.dispatchEvent(new Event('hashchange')); }
   catch { /* ערך לא תקין מלשונית אחרת — מתעלמים */ }
 });
