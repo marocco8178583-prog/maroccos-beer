@@ -1,6 +1,5 @@
 import { download } from '../util.js';
 import { allRecipes, recipe, measurements, meta, stability } from '../data.js';
-import { recipeCard } from '../components.js';
 import { get } from '../store.js';
 import { reminders, homeCard, mount as mountReminders } from '../features/reminders.js';
 import { lineupHTML, mountLineup } from '../features/lineup.js';
@@ -41,15 +40,26 @@ const CATS = [
 ];
 const MUG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h10v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 10h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M5 8c0-2 1.5-3.5 3.5-3.5.6-1 1.7-1.5 2.8-1.5 1.8 0 3.2 1.4 3.7 3"/><path d="M8.5 12v5M11.5 12v5"/></svg>';
 
+// 1.5.27: כאן יופיעו תמונות מהסדנאות. כרטיסי המתכונים עם התמונות שלהם נמצאים בעמוד המתכונים (#/recipes).
+// להוספת תמונה: קובץ ב-assets/photos/workshops/ ושורה ['שם-קובץ.jpg', 'תיאור התמונה'], וגם ב-SHELL של sw.js.
+const WORKSHOP_PHOTOS = [];
+function workshopPhotos() {
+  if (!WORKSHOP_PHOTOS.length) return '';
+  return `<section class="ws-photos" aria-labelledby="wsPhotosH">
+    <h2 id="wsPhotosH" class="sec-title">מהסדנאות שלנו</h2>
+    <div class="grid">${WORKSHOP_PHOTOS.map(([f, alt]) => `<img src="assets/photos/workshops/${f}" alt="${alt}" loading="lazy">`).join('')}</div>
+  </section>`;
+}
+
 export function home() {
   const s = get().session;
   lastDue = dueList();
   return `${homeCard(lastDue)}
   <section class="hero hero-v2">
     <div class="hero-text">
-      <h1>ברוכים הבאים <span class="nw">ל-<em>Marocco's Beer</em></span><span>סדנאות להכנת בירה ביתית</span></h1>
+      <h1>בואו לבשל בירה משלכם<span>סדנאות בירה ביתית של <em class="nw">Marocco's Beer</em></span></h1>
       <div class="divider" aria-hidden="true"><i></i><b>🌾</b><i></i></div>
-      <p>חוויה מעשית, טעימה ומעשירה — מחומרי הגלם הטבעיים ועד לבירה שלכם בבקבוק.</p>
+      <p>מריחים את הלתת, מבשלים יחד סביב הסיר, ואחרי כמה שבועות פותחים בקבוק של בירה שעשיתם בידיים שלכם. לחיים!</p>
       <div class="row hero-cta">
         <a class="btn gold big" href="#/workshop">${s.step > 0 || s.recipeId ? 'המשך הסדנה' : 'לתחילת הסדנה'} <span aria-hidden="true">◀</span></a>
         <a class="hero-link" href="#/recipes">לספריית המתכונים</a>
@@ -72,10 +82,7 @@ export function home() {
     <span class="cat-img"><img src="assets/photos/ui/cat-${k}.jpg" alt="" loading="lazy" width="360" height="108"></span>
     <span class="cat-txt"><b>${t}</b><small>${sub}</small></span><span class="cat-arrow" aria-hidden="true">‹</span></a>`).join('')}</section>
 
-  <section style="margin:30px 0">
-    <div class="spread"><h2 class="sec-title">המתכונים שלנו</h2><a href="#/recipes">לכל המתכונים ←</a></div>
-    <div class="grid">${allRecipes().map((r) => recipeCard(r)).join('')}</div>
-  </section>`;
+  ${workshopPhotos()}`;
 }
 
 export function mount(root, _p, signal) { mountReminders(root, lastDue, download, signal); mountLineup(root, signal); }
