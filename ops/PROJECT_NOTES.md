@@ -19,7 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- 1.5.26 (17.12.2026, in repo on branch fix/review-2026-12-17, waiting for the owner's OK to upload): two open tabs no longer re-render each other endlessly (lastRoute is per tab and saved only on a page change; js/store.js, js/app.js); the phone menu closes on Escape and on a tap outside, ☰ turns into ✕; manifest background_color #111111.
+- 1.5.27 (17.12.2026, branch fix/home-2026-12-17, zip ready, waiting for the owner to drag it into Netlify): beer labels on the home page much smaller (fixed 210px/170px height); new warm hero headline; the "המתכונים שלנו" photo grid left the home page (same cards stay on #/recipes) and a WORKSHOP_PHOTOS spot is ready in home.js for workshop photos.
+- 1.5.26 (17.12.2026, LIVE: the owner dragged the zip into Netlify on 17.12; checked live: sw.js mb-v1.5.26, phone menu closes on Escape and outside tap). Uploads from the agent sandbox fail: mcp.netlify.com is blocked by the network, and Chrome file upload caps at 3.8 MB: two open tabs no longer re-render each other endlessly (lastRoute is per tab and saved only on a page change; js/store.js, js/app.js); the phone menu closes on Escape and on a tap outside, ☰ turns into ✕; manifest background_color #111111.
 - 1.5.25 (15.12.2026, live, deploy 6b215203 via Claude's direct deploy): american-ipa bottled 15.12 — 63 bottles. No FG reading or priming amount given, so no ABV.
 - 1.5.24 (15.12.2026, was live, deploy 6b214f7a via Claude's direct deploy; includes 1.5.23; new files checked 200 and match the repo): American IPA bottling photo IPA_20261215 (recipe american-ipa, step bottle). 
 - 1.5.23 (14.12.2026, uploaded with 1.5.24): cherry-cider bottled 14.12 — FG 1.012, 58 bottles, ABV 7.61% before priming; bottling photo IMG_20261214 (recipe cherry-cider, step bottle).
