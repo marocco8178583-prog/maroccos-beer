@@ -585,11 +585,12 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .chip-btn:focus-visible{outline:none;box-shadow:var(--focus)}
 .chip-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-accent)}
 .chip-btn[aria-pressed="true"] span{background:rgba(0,0,0,.18);color:var(--on-accent)}
-.lineup-grid{list-style:none;margin:0 0 var(--space-3);padding:0;display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.lineup-grid{list-style:none;margin:0 0 var(--space-3);padding:0;display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
 .beer-card{position:relative;display:flex;flex-direction:column;background:var(--bg-2);border:1px solid var(--line);border-top:4px solid var(--beer);border-radius:var(--radius-lg);overflow:hidden;transition:transform .15s,border-color .15s}
 .beer-card[hidden]{display:none}
 .beer-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--beer) 55%,var(--line))}
-.beer-label{display:grid;place-items:center;aspect-ratio:4/5;padding:var(--space-4);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--beer) 38%,transparent),transparent 70%),var(--bg-inset)}
+/* 1.5.27: התווית קטנה יותר (גובה קבוע במקום 4/5 מרוחב הכרטיס) */
+.beer-label{display:grid;place-items:center;height:210px;padding:var(--space-3);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--beer) 38%,transparent),transparent 70%),var(--bg-inset)}
 .beer-label img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
 .beer-label img[hidden]{display:none}
 .beer-label{cursor:pointer}
@@ -609,8 +610,9 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 .beer-body .btn,.beer-body .badge{margin-top:auto;align-self:flex-end}
 @media (prefers-reduced-motion:reduce){.beer-card{transition:none}.beer-card:hover{transform:none}}
 @media (max-width:640px){
-  .lineup-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:var(--space-2);scrollbar-width:thin}
+  .lineup-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:var(--space-2);scrollbar-width:thin}
   .beer-card{scroll-snap-align:start}
+  .beer-label{height:170px}
   .beer-card:hover{transform:none}
   .lineup-filter .chip-btn{min-height:var(--tap);padding:0 var(--space-3)}
 }
