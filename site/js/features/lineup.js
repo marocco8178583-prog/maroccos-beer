@@ -42,9 +42,13 @@ export function lineupHTML() {
   const items = lineupItems();
   if (!items.length) return '';
   const n = { all: items.length, beer: items.filter((i) => i.kind === 'beer').length, cider: items.filter((i) => i.kind === 'cider').length };
+  // מונה בקבוקים (1.5.26): סכום "bottles" מ-recipes.json, כך שהוא גדל לבד עם כל אצווה שמבוקבקת
+  const batches = allRecipes().filter((r) => Number(r.bottles) > 0);
+  const bottles = batches.reduce((t, r) => t + Number(r.bottles), 0);
   return `<section class="lineup" aria-labelledby="lineupH">
   <div class="spread"><h2 id="lineupH" class="sec-title">הבירות שלנו</h2><a href="#/beers">לכל הבירות והתוויות ←</a></div>
   <p class="muted lineup-lead">כל בירה וסיידר מקבלים תווית משלהם. לחצו על התווית או על "הצד האחורי" כדי לראות מה כתוב מאחור.</p>
+  ${bottles ? `<p class="lineup-count">עד עכשיו מילאנו בסדנאות <b>${bottles.toLocaleString('he-IL')}</b> בקבוקים${batches.length > 1 ? `, מ-${batches.length} אצוות` : ''}.</p>` : ''}
   <div class="chips lineup-filter" role="group" aria-label="סינון">
     <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">הכול <span>${n.all}</span></button>
     <button type="button" class="chip-btn" data-filter="beer" aria-pressed="false">🍺 בירות <span>${n.beer}</span></button>

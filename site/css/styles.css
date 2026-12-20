@@ -577,6 +577,8 @@ body[data-route="workshop"] .contact-popup{bottom:calc(92px + env(safe-area-inse
 /* "הבירות שלנו" בדף הבית (1.5.11) */
 .lineup{margin:30px 0}
 .lineup-lead{margin:0 0 var(--space-3)}
+.lineup-count{margin:-6px 0 var(--space-3);font-size:1.02rem}
+.lineup-count b{color:var(--gold);font-size:1.15em}
 .chip-btn{appearance:none;display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap);padding:0 var(--space-4);border:1px solid var(--line-2);border-radius:var(--radius-pill);background:var(--bg-2);color:var(--text);font:inherit;cursor:pointer}
 .chip-btn span{background:var(--bg-4);color:var(--text-2);border-radius:var(--radius-pill);padding:0 var(--space-2);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
 .chip-btn:hover{border-color:var(--gold)}
