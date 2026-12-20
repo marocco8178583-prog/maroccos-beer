@@ -3,6 +3,8 @@
 // Facebook / Instagram: כל עוד הכתובת ריקה, הקישור לא מוצג באתר.
 export const SITE_CONTACT = {
   businessName: "Marocco's Beer",
+  // שם רכז/ת הנגישות להצהרת הנגישות. ריק = יוצג שם העסק.
+  accessibilityCoordinator: "",
   phoneDisplay: "050-971-5520",
   phoneE164: "+972509715520",
   email: "marocco8178583@gmail.com",

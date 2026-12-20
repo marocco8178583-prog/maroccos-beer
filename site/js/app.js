@@ -62,6 +62,7 @@ const ROUTES = {
   faq: { nav: 'events', title: 'שאלות נפוצות', render: faqPage },
   privacy: { nav: 'about', title: 'מדיניות פרטיות', render: legal.privacy },
   terms: { nav: 'about', title: 'תנאי שימוש', render: legal.terms },
+  accessibility: { nav: 'about', title: 'הצהרת נגישות', render: legal.accessibility },
   page: { nav: 'about', title: 'עמוד', render: legal.page, mount: legal.mountPage }
 };
 
