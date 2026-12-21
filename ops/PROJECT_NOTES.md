@@ -20,7 +20,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- **In repo, waiting for upload:** 1.10.0 (20.12.2026). Accessibility statement #/accessibility (in `js/views/legal.js`) and fixes for every axe finding (WCAG 2.1 AA, 28 routes clean). Coordinator name: set `accessibilityCoordinator` in `site-config.js` (empty = business name). If the site changes a lot, re-run an axe check and update the statement date.
+- **In repo, waiting for upload:** 1.10.1 (21.12.2026). Accessibility coordinator name set to דניאל מרוקו.
+- 1.10.0 (20.12.2026, waiting for upload with 1.10.1). Accessibility statement #/accessibility (in `js/views/legal.js`) and fixes for every axe finding (WCAG 2.1 AA, 28 routes clean). Coordinator name: set `accessibilityCoordinator` in `site-config.js` (empty = business name). If the site changes a lot, re-run an axe check and update the statement date.
 - 1.9.0 (7.12.2026, waiting for upload with 1.10.0). Personal label generator #/my-label (`js/views/mylabel.js`), prefilled from "הבירה שלי", prints at real size (5×4 / 7×6 / 9×7 cm).
 - 1.8.0 (7.12.2026, waiting for upload with 1.9.0). Gift voucher page #/gift (`js/views/gift.js`): the order goes to the owner on WhatsApp with a voucher number (MB-YYMM-XXXX); payment is arranged by the owner; the printed voucher is valid only after the owner confirms. No price, expiry or cancellation terms on purpose. The owner should keep a list of issued voucher numbers.
 - 1.7.0 (7.12.2026, waiting for upload with 1.8.0). QR codes: `assets/qr/<id>.svg` (built by `ops/tools/make_qr.py`; run it again after adding a label or a recipe), a printable sticker page #/qr, a QR in the label dialog and a "קוד QR" button on the recipe page.
