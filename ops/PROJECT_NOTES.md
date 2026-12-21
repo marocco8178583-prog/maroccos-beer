@@ -19,6 +19,7 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
+- 1.5.28 (21.12.2026, branch fix/combined-2026-12-21, zip ready, waiting for the owner to upload): main's 1.5.26 (bottle counter) + the 17.12 fixes (tabs/lastRoute, phone menu Escape/outside tap, manifest color) + the 17.12 home changes (smaller labels, new headline, recipe grid off the home page). Replaces branches fix/review-2026-12-17 and fix/home-2026-12-17, which were never merged and whose 1.5.27 never went live.
 - 1.5.26 (20.12.2026, live, deploy 6b27e0a9 via Claude's direct deploy): bottle counter under "הבירות שלנו" on the home page (sum of `bottles` in recipes.json).
 - 1.5.25 (15.12.2026, live, deploy 6b215203 via Claude's direct deploy): american-ipa bottled 15.12 — 63 bottles. No FG reading or priming amount given, so no ABV.
 - 1.5.24 (15.12.2026, was live, deploy 6b214f7a via Claude's direct deploy; includes 1.5.23; new files checked 200 and match the repo): American IPA bottling photo IPA_20261215 (recipe american-ipa, step bottle). 
