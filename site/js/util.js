@@ -18,6 +18,8 @@ export const todayISO = () => {
   return d.toISOString().slice(0, 10);
 };
 export const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+// מיון מדידות לפי תאריך (מדידה בלי תאריך — בהתחלה)
+export const byDate = (a, b) => String(a.date || '').localeCompare(String(b.date || ''));
 export const fmtSG = (v) => (v == null || isNaN(v) ? '—' : Number(v).toFixed(3));
 
 export function toast(msg, ms = 2600) {

@@ -40,7 +40,7 @@ export const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="no
 // שלושת כפתורי הפעולה (עמוד צור קשר)
 export const contactButtonsHTML = () => `<div class="contact-actions">
   <a class="btn gold big" href="${telHref()}">${icon('phone')}<span>התקשרו אלינו</span><small dir="ltr">${esc(C.phoneDisplay)}</small></a>
-  <a class="btn wa big" href="${waHref()}" target="_blank" rel="noopener noreferrer">${icon('chat')}<span>שלחו WhatsApp </span><small dir="ltr">${esc(C.phoneDisplay)}</small><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
+  <a class="btn wa big" href="${waHref()}" target="_blank" rel="noopener noreferrer">${icon('chat')}<span>שלחו WhatsApp</span> <small dir="ltr">${esc(C.phoneDisplay)}</small><span class="sr-only"> (נפתח בלשונית חדשה)</span></a>
   <a class="btn sec big" href="${mailHref()}">${icon('mail')}<span>שלחו אימייל</span><small dir="ltr">${esc(C.email)}</small></a>
 </div>`;
 

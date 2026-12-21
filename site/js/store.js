@@ -64,9 +64,11 @@ export const get = () => state || load();
 export const storageAvailable = () => storageOK;
 
 let saveTimer = null;
+// בזמן הצגה מחדש בעקבות שמירה בלשונית אחרת לא כותבים: אחרת שתי לשוניות כותבות זו לזו בלי סוף
+let muted = false;
 export function save() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(flush, 120);
+  if (!muted) saveTimer = setTimeout(flush, 120);
   subs.forEach((f) => f(state));
 }
 // מחזירה true אם הנתונים נשמרו במכשיר בפועל
@@ -113,6 +115,7 @@ window.addEventListener('pagehide', () => flush());
 window.addEventListener('storage', (e) => {
   if (e.key !== KEY || !e.newValue) return;
   // 1.5.26: lastRoute belongs to this tab. Taking the other tab's value made both tabs rewrite it on every render, so two open tabs re-rendered each other endlessly (about 4 times a second).
-  try { const parsed = JSON.parse(e.newValue); clearTimeout(saveTimer); const mine = state && state.ui && state.ui.lastRoute; state = merge(defaults(), parsed); if (mine) state.ui.lastRoute = mine; subs.forEach((f) => f(state)); window.dispatchEvent(new Event('hashchange')); }
+  try { const parsed = JSON.parse(e.newValue); clearTimeout(saveTimer); const mine = state && state.ui && state.ui.lastRoute; state = merge(defaults(), parsed); if (mine) state.ui.lastRoute = mine; subs.forEach((f) => f(state));
+    muted = true; try { window.dispatchEvent(new Event('hashchange')); } finally { muted = false; } }
   catch { /* ערך לא תקין מלשונית אחרת — מתעלמים */ }
 });

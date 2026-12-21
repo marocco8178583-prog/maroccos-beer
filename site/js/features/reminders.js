@@ -76,7 +76,7 @@ export function homeCard(list) {
 const icsDate = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const icsText = (s) => String(s).replace(/[\\;,]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
 
-/** קובץ יומן עם התראה שעה לפני. */
+/** קובץ יומן עם התראה שעה לפני. ברירת המחדל: מדידה; summary / description / alarm משנים את הטקסט (למשל "הבירה מוכנה"). */
 export function ics(r, appUrl = 'https://maroccobeer.netlify.app/') {
   const now = icsDate(Date.now());
   return [
@@ -86,9 +86,9 @@ export function ics(r, appUrl = 'https://maroccobeer.netlify.app/') {
     `DTSTAMP:${now}`,
     `DTSTART:${icsDate(r.due)}`,
     `DTEND:${icsDate(r.due + 15 * 60000)}`,
-    `SUMMARY:${icsText(`מדידת הידרומטר — ${r.name}`)}`,
-    `DESCRIPTION:${icsText(`למדוד כוח משיכה ולרשום באפליקציה: ${appUrl}${r.href || ''}`)}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT60M', `DESCRIPTION:${icsText('מדידה בעוד שעה')}`, 'END:VALARM',
+    `SUMMARY:${icsText(r.summary || `מדידת הידרומטר — ${r.name}`)}`,
+    `DESCRIPTION:${icsText(`${r.description || 'למדוד כוח משיכה ולרשום באפליקציה:'} ${appUrl}${r.href || ''}`)}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT60M', `DESCRIPTION:${icsText(r.alarm || 'מדידה בעוד שעה')}`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');
 }

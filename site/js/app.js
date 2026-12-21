@@ -23,12 +23,19 @@ import * as events from './views/events.js';
 import * as journal from './views/journal.js';
 import * as manage from './views/manage.js';
 import * as legal from './views/legal.js';
+import * as mybeer from './views/mybeer.js';
+import * as qr from './views/qr.js';
+import * as gift from './views/gift.js';
+import * as mylabel from './views/mylabel.js';
 import { faqPage } from './features/workshop-info.js';
 import * as api from './backend/supa.js';
 
 const ROUTES = {
   '': { nav: 'home', title: 'בית', render: home.home, mount: home.mount },
   workshop: { nav: 'workshop', title: 'סדנה', render: workshop.render, mount: workshop.mount },
+  // 1.6.0: עמוד אישי למשתתף אחרי הסדנה
+  'my-label': { nav: 'mybeer', title: 'התווית שלי', render: mylabel.render, mount: mylabel.mount },
+  'my-beer': { nav: 'mybeer', title: 'הבירה שלי', render: mybeer.render, mount: mybeer.mount },
   recipes: { nav: 'recipes', title: 'מתכונים', render: recipes.list, mount: recipes.mountList },
   recipe: { nav: 'recipes', title: 'מתכון', render: recipes.detail, mount: recipes.mountDetail },
   equipment: { nav: 'equipment', title: 'ציוד', render: equipment.render, mount: equipment.mount },
@@ -40,6 +47,8 @@ const ROUTES = {
   about: { nav: 'about', title: 'אודות', render: about.render, mount: about.mount },
   // עמודים מגרסה 1.4.0 — מקושרים מה-footer ומעמוד אודות
   beers: { nav: 'about', title: 'הבירות שלנו', render: publicViews.beersPage, mount: publicViews.mountBeers },
+  gift: { nav: 'events', title: 'שובר מתנה', render: gift.render, mount: gift.mount },
+  qr: { nav: 'about', title: 'קודי QR לבקבוקים', render: qr.render, mount: qr.mount },
   shop: { nav: 'about', title: 'חנות בקרוב', render: publicViews.shop, mount: publicViews.mountShop },
   // 1.5.0: חשבונות, סדנאות, יומן בענן, ניהול (Supabase). בלי הגדרת שרת — כל עמוד מסביר שהשירות עוד לא זמין.
   events: { nav: 'events', title: 'סדנאות', render: events.render, mount: events.mount },
@@ -53,6 +62,7 @@ const ROUTES = {
   faq: { nav: 'events', title: 'שאלות נפוצות', render: faqPage },
   privacy: { nav: 'about', title: 'מדיניות פרטיות', render: legal.privacy },
   terms: { nav: 'about', title: 'תנאי שימוש', render: legal.terms },
+  accessibility: { nav: 'about', title: 'הצהרת נגישות', render: legal.accessibility },
   page: { nav: 'about', title: 'עמוד', render: legal.page, mount: legal.mountPage }
 };
 

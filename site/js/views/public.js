@@ -16,6 +16,6 @@ export async function mountShop(root,_p,signal){
     root.querySelector('#shopGrid').innerHTML=rows.map((p)=>`<article class="public-card">${p.image_url&&/^https:\/\//.test(p.image_url)?`<img src="${esc(p.image_url)}" alt="" loading="lazy" class="shop-img">`:''}<h2>${esc(p.title)}</h2>${p.category?`<p class="small muted">${esc(p.category)}</p>`:''}<p>${esc(p.description)}</p><span class="small">בקרוב · לא למכירה באתר</span></article>`).join('');
   }catch{/* נשארת הרשימה הכללית */}
 }
-export const beersPage=()=>`<section class="public-page"><h1>הבירות והסיידרים שלנו</h1><p>סדרת הבישולים של Marocco’s Beer. פרטי מוצר ואחוזי אלכוהול כפופים לאימות לפני מכירה או פרסום מסחרי.</p>${carouselHTML(labelItems())}<h2>כל המתכונים</h2><div class="grid">${allRecipes().map((r)=>recipeCard(r)).join('')}</div></section>`;
+export const beersPage=()=>`<section class="public-page"><h1>הבירות והסיידרים שלנו</h1><p>סדרת הבישולים של Marocco’s Beer. פרטי מוצר ואחוזי אלכוהול כפופים לאימות לפני מכירה או פרסום מסחרי.</p>${carouselHTML(labelItems())}<p><a class="btn sec sm" href="#/qr">▦ קודי QR לבקבוקים — דף להדפסה</a></p><h2>כל המתכונים</h2><div class="grid">${allRecipes().map((r)=>recipeCard(r)).join('')}</div></section>`;
 
 export function mountBeers(root,_p,signal){mountCarousel(root,signal);}
