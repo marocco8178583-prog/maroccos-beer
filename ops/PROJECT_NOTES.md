@@ -19,7 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- 1.5.26 (20.12.2026, live, deploy 6b27e0a9 via Claude's direct deploy): bottle counter under "הבירות שלנו" on the home page (sum of `bottles` in recipes.json).
+- 1.5.27 (21.12.2026, live, deploy 6b28f953 via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; checked on the live site): lineup cards say "(נמדד בביקבוק)" instead of "(הערכת ביניים)" when the last measurement was taken on bottling_date (now: cherry-cider). `measuredAbv()` returns `atBottling`.
+- 1.5.26 (20.12.2026, was live, deploy 6b27e0a9 via Claude's direct deploy): bottle counter under "הבירות שלנו" on the home page (sum of `bottles` in recipes.json).
 - 1.5.25 (15.12.2026, live, deploy 6b215203 via Claude's direct deploy): american-ipa bottled 15.12 — 63 bottles. No FG reading or priming amount given, so no ABV.
 - 1.5.24 (15.12.2026, was live, deploy 6b214f7a via Claude's direct deploy; includes 1.5.23; new files checked 200 and match the repo): American IPA bottling photo IPA_20261215 (recipe american-ipa, step bottle). 
 - 1.5.23 (14.12.2026, uploaded with 1.5.24): cherry-cider bottled 14.12 — FG 1.012, 58 bottles, ABV 7.61% before priming; bottling photo IMG_20261214 (recipe cherry-cider, step bottle).
