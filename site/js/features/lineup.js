@@ -30,7 +30,9 @@ export function measuredAbv(r) {
   // atBottling (1.5.27): המדידה האחרונה נלקחה ביום הביקבוק — זה הערך הסופי של האצווה, גם בלי שתי מדידות זהות
   const last = after[after.length - 1];
   const atBottling = !!r.bottling_date && last.date === r.bottling_date;
-  return a.status === 'ok' ? { value: a.value, final: stability(ms).status === 'stable', atBottling } : null;
+  // bottled (1.5.28): האצווה כבר בבקבוקים (בלי מדידה ביום הביקבוק) — מציגים "בוקבק ב-D.M" במקום "הערכת ביניים"
+  const bottled = r.bottling_date && /^\d{4}-\d{2}-\d{2}$/.test(r.bottling_date) ? r.bottling_date.slice(8, 10).replace(/^0/, '') + '.' + r.bottling_date.slice(5, 7).replace(/^0/, '') : '';
+  return a.status === 'ok' ? { value: a.value, final: stability(ms).status === 'stable', atBottling, bottled } : null;
 }
 
 export function lineupItems() {
@@ -66,7 +68,7 @@ export function lineupHTML() {
       <button type="button" class="beer-flip" data-flip aria-pressed="false" aria-label="הצגת הצד האחורי של התווית — ${esc(it.name)}">↻ <span>הצד האחורי</span></button>
       <div class="beer-body">
         <div class="beer-meta"><span class="beer-kind">${it.kind === 'beer' ? 'בירה' : 'סיידר'}</span><span class="beer-abv"><bdi dir="ltr">${esc(it.abv)}</bdi> בתווית</span></div>
-        ${it.measured ? `<p class="beer-measured small">נמדד באצווה: <bdi dir="ltr">≈ ${it.measured.value.toFixed(1)}%</bdi>${it.measured.final ? '' : it.measured.atBottling ? ' <span class="muted">(נמדד בביקבוק)</span>' : ' <span class="muted">(הערכת ביניים)</span>'}</p>` : ''}
+        ${it.measured ? `<p class="beer-measured small">נמדד באצווה: <bdi dir="ltr">≈ ${it.measured.value.toFixed(1)}%</bdi>${it.measured.final ? '' : it.measured.atBottling ? ' <span class="muted">(נמדד בביקבוק)</span>' : it.measured.bottled ? ` <span class="muted">(בוקבק ב-<bdi dir="ltr">${esc(it.measured.bottled)}</bdi>)</span>` : ' <span class="muted">(הערכת ביניים)</span>'}</p>` : ''}
         <h3>${esc(it.name)} <small lang="en" dir="ltr">${esc(it.en)}</small></h3>
         <p class="beer-taste">${esc(it.taste)}</p>
         ${it.style ? `<p class="small muted">${esc(it.style)}</p>` : ''}
@@ -74,7 +76,7 @@ export function lineupHTML() {
       </div>
     </li>`).join('')}
   </ul>
-  <p class="small muted">"בתווית" הוא האחוז שכתוב על התווית. "נמדד באצווה" מחושב מהמדידות, בקירוב, ולא כולל סוכר שמוסף לביקבוק. "נמדד בביקבוק": המדידה האחרונה נלקחה ביום הביקבוק. "הערכת ביניים": עוד אין שתי מדידות זהות שמוכיחות שהתסיסה הסתיימה. כל המדידות מופיעות בעמוד המתכון.</p>
+  <p class="small muted">"בתווית" הוא האחוז שכתוב על התווית. "נמדד באצווה" מחושב מהמדידות, בקירוב, ולא כולל סוכר שמוסף לביקבוק. "נמדד בביקבוק": המדידה האחרונה נלקחה ביום הביקבוק. "בוקבק ב-…": האצווה כבר בבקבוקים, והאחוז מחושב מהמדידה האחרונה לפני הביקבוק. "הערכת ביניים": האצווה עוד לא בוקבקה, ועוד אין שתי מדידות זהות שמוכיחות שהתסיסה הסתיימה. כל המדידות מופיעות בעמוד המתכון.</p>
 </section>`;
 }
 
