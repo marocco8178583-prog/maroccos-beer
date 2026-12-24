@@ -21,6 +21,9 @@ try { window.addEventListener('storage', (e) => { if (e.key === SESSION_KEY) { s
 
 export const onAuthChange = (f) => { listeners.add(f); return () => listeners.delete(f); };
 export const currentUser = () => (session ? session.user : null);
+// 1.5.30: סינון לשורות של המשתמש המחובר בלבד. גם אם ההרשאות במסד נותנות לאדמין לקרוא הכול,
+// בעמודים האישיים (החשבון, היומן, ההרשמות שלי) מוצגים רק הנתונים שלו. בלי משתמש — מסנן שלא מחזיר כלום.
+export const mine = () => ({ user_id: `eq.${currentUser()?.id || '00000000-0000-0000-0000-000000000000'}` });
 export const isLoggedIn = () => !!session;
 export { isConfigured };
 

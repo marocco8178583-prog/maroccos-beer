@@ -95,7 +95,7 @@ export function mount(root, _p, signal) {
   let cloud = [];
   const load = async () => {
     try {
-      cloud = await api.select('brew_logs', { order: 'started_at.desc.nullslast,created_at.desc' });
+      cloud = await api.select('brew_logs', { ...api.mine(), order: 'started_at.desc.nullslast,created_at.desc' });
       if (signal.aborted) return;
       const last = lastBatch();
       box.innerHTML = `${cloudForm()}
@@ -155,7 +155,7 @@ export function mount(root, _p, signal) {
     if (e.target.closest('#jUndo')) {
       const last = lastBatch(); if (!last) return;
       if (!confirm(`לבטל את ההעברה האחרונה? ${last.count} הרשומות שהועברו יימחקו מהענן (היומן המקומי לא מושפע).`)) return;
-      try { await api.remove('brew_logs', { import_batch: `eq.${last.id}` }); try { localStorage.removeItem(LAST_BATCH); } catch { /* */ } toast('ההעברה בוטלה'); load(); } catch (err) { toast(api.heError(err), 5000); }
+      try { await api.remove('brew_logs', { ...api.mine(), import_batch: `eq.${last.id}` }); try { localStorage.removeItem(LAST_BATCH); } catch { /* */ } toast('ההעברה בוטלה'); load(); } catch (err) { toast(api.heError(err), 5000); }
       return;
     }
     if (e.target.closest('#jMigrate')) migrate();
@@ -165,7 +165,7 @@ export function mount(root, _p, signal) {
     const local = localEntries();
     if (!local.length) { toast('אין רשומות ביומן המקומי'); return; }
     let current;
-    try { current = await api.select('brew_logs', { select: 'title,started_at' }); } catch (err) { toast(api.heError(err), 5000); return; }
+    try { current = await api.select('brew_logs', { ...api.mine(), select: 'title,started_at' }); } catch (err) { toast(api.heError(err), 5000); return; }
     const plan = planMigration(local, current);
     const d = openDialog(`<h2>העברת היומן המקומי לענן</h2>
       <ul><li>ביומן המקומי: <b>${local.length}</b> רשומות</li><li>יועברו: <b>${plan.rows.length}</b></li><li>כבר קיימות בענן (אותו שם ותאריך) ולא יועברו שוב: <b>${plan.dup.length}</b></li></ul>
@@ -181,7 +181,7 @@ export function mount(root, _p, signal) {
         try {
           const ins = await api.insert('brew_logs', plan.rows.map((r) => ({ ...r, import_batch: batch })));
           // אימות: כל הרשומות נשמרו בשרת לפני שמסמנים הצלחה
-          const check = await api.select('brew_logs', { select: 'id', import_batch: `eq.${batch}` });
+          const check = await api.select('brew_logs', { ...api.mine(), select: 'id', import_batch: `eq.${batch}` });
           if (!Array.isArray(check) || check.length !== plan.rows.length) throw new Error(`נשמרו ${check?.length || 0} מתוך ${plan.rows.length}`);
           try { localStorage.setItem(LAST_BATCH, JSON.stringify({ id: batch, count: ins.length, at: new Date().toISOString() })); } catch { /* */ }
           d.close(); toast(`${ins.length} רשומות הועברו לענן. היומן המקומי נשמר.`, 5000); load();

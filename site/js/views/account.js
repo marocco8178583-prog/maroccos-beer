@@ -57,7 +57,7 @@ export async function mount(root, _p, signal) {
 async function loadBookings(root, signal) {
   const box = root.querySelector('#acBookings');
   try {
-    const bks = await api.select('workshop_bookings', { select: 'id,workshop_id,status,created_at', status: 'neq.cancelled', order: 'created_at.desc' });
+    const bks = await api.select('workshop_bookings', { ...api.mine(), select: 'id,workshop_id,status,created_at', status: 'neq.cancelled', order: 'created_at.desc' });
     const ws = bks.length ? await api.select('workshops', { select: 'id,title,starts_at,status,location', id: `in.(${bks.map((b) => b.workshop_id).join(',')})` }) : [];
     if (signal.aborted) return;
     const byId = Object.fromEntries(ws.map((w) => [w.id, w]));
@@ -103,7 +103,7 @@ function wire(root, signal, user) {
   root.querySelector('#acExport').addEventListener('click', async (e) => {
     await busy(e.currentTarget, async () => {
       try {
-        const [profile, bookings, brew_logs] = await Promise.all([api.select('profiles', { id: `eq.${user.id}` }), api.select('workshop_bookings', { order: 'created_at.desc' }), api.select('brew_logs', { order: 'created_at.desc' })]);
+        const [profile, bookings, brew_logs] = await Promise.all([api.select('profiles', { id: `eq.${user.id}` }), api.select('workshop_bookings', { ...api.mine(), order: 'created_at.desc' }), api.select('brew_logs', { ...api.mine(), order: 'created_at.desc' })]);
         download(`maroccos-beer-my-data-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ app: "Marocco's Beer", exportedAt: new Date().toISOString(), email: user.email, profile: profile[0] || null, bookings, brew_logs }, null, 2));
       } catch (err) { toast(api.heError(err), 5000); }
     });

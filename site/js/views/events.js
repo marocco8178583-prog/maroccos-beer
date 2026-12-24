@@ -28,7 +28,7 @@ export async function mount(root, _p, signal) {
       const ws = await api.select('workshops', { select: 'id,title,description,location,starts_at,duration_min,capacity,status', status: 'in.(published,cancelled)', starts_at: `gte.${new Date().toISOString()}`, order: 'starts_at.asc' }, pub);
       const [seats, mine] = await Promise.all([
         ws.length ? api.rpc('workshop_seats', { p_ids: ws.map((w) => w.id) }, pub) : [],
-        api.isLoggedIn() ? api.select('workshop_bookings', { select: 'workshop_id,status', status: 'neq.cancelled' }).catch(() => []) : []
+        api.isLoggedIn() ? api.select('workshop_bookings', { ...api.mine(), select: 'workshop_id,status', status: 'neq.cancelled' }).catch(() => []) : []
       ]);
       if (signal.aborted) return;
       list = ws;
