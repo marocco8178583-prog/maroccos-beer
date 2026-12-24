@@ -49,12 +49,20 @@ export async function exportFiles(ids) {
   for (const id of ids) { const b = await getBlob(id); if (b) files[id] = await toDataURL(b); else missing++; }
   return { files, missing };
 }
+function dataURLtoBlob(url) {
+  const i = url.indexOf(','); const head = url.slice(5, i); const body = url.slice(i + 1);
+  const type = head.split(';')[0] || 'application/octet-stream';
+  if (!/;base64/i.test(head)) return new Blob([decodeURIComponent(body)], { type });
+  const bin = atob(body); const a = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k);
+  return new Blob([a], { type });
+}
 export async function importFiles(files = {}, ids = null) {
   let n = 0;
   for (const [id, url] of Object.entries(files)) {
     if (ids && !ids.includes(id)) continue;
     if (typeof url !== 'string' || !url.startsWith('data:image/')) continue;
-    const blob = await (await fetch(url)).blob();
+    const blob = dataURLtoBlob(url); // 1.5.29: לא fetch — מדיניות האבטחה (CSP) חוסמת fetch של data:
     await putFile(id, blob); n++;
   }
   return n;

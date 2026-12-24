@@ -67,6 +67,7 @@ function route() {
   document.body.dataset.route = r ? r.nav : '';
   const root = $('#app');
   const same = hash === lastHash; const y = window.scrollY;
+  const focusId = same && document.activeElement && document.activeElement !== document.body ? document.activeElement.id : ''; // 1.5.29
   if (ctrl) ctrl.abort();
   ctrl = new AbortController();
   window.__wsKeys = null;
@@ -89,9 +90,9 @@ function route() {
   $('#navMoreW').classList.remove('open'); $('#navMoreBtn').setAttribute('aria-expanded', 'false'); // 1.5.19: close "עוד" on every page change (also Back/Forward)
   document.title = `${r.title} · Marocco's Beer`;
   $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
-  if (same) window.scrollTo(0, y); else { window.scrollTo(0, 0); root.focus({ preventScroll: true }); }
+  if (same) { window.scrollTo(0, y); const f = focusId && document.getElementById(focusId); if (f) f.focus({ preventScroll: true }); } else { window.scrollTo(0, 0); root.focus({ preventScroll: true }); }
   lastHash = hash;
-  if (!/^#\/(login|signup|forgot-password|reset-password)/.test(hash)) update((s) => { s.ui.lastRoute = hash; });
+  if (!/^#\/(login|signup|forgot-password|reset-password)/.test(hash) && get().ui.lastRoute !== hash) update((s) => { s.ui.lastRoute = hash; }); // 1.5.29: לא שומרים כשלא השתנה
 }
 
 async function boot() {
@@ -161,6 +162,12 @@ navMoreW.addEventListener('click', (e) => { if (e.target.closest('a')) setNavMor
 // 1.5.20: only when focus moves to another element outside it; a click on empty space inside (relatedTarget null) keeps it open, outside clicks are handled by the document click handler
 navMoreW.addEventListener('focusout', (e) => { if (e.relatedTarget && !navMoreW.contains(e.relatedTarget)) setNavMore(false); });
 $('#menuBtn').addEventListener('click', () => { const n = $('#nav'); const o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
+// 1.5.29: התפריט בטלפון נסגר ב-Esc ובלחיצה מחוץ לו
+function closeMobileNav(refocus) { if (!$('#nav').classList.contains('open')) return; $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); if (refocus) $('#menuBtn').focus(); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeMobileNav(true); });
+document.addEventListener('click', (e) => { if (!e.target.closest('#nav') && !e.target.closest('#menuBtn')) closeMobileNav(false); });
+// 1.5.29: "דלג לתוכן" — מעבר לתוכן בלי לשנות את הכתובת (אחרת נפתח "העמוד לא נמצא")
+document.querySelector('a.skip')?.addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
 $('#exitPresent').addEventListener('click', () => document.body.classList.remove('present'));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && document.body.classList.contains('present') && !document.querySelector('dialog[open]')) document.body.classList.remove('present');

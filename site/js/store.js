@@ -112,6 +112,13 @@ window.addEventListener('pagehide', () => flush());
 // שתי לשוניות פתוחות: כשלשונית אחרת שומרת, טוענים את המצב שלה במקום לדרוס אותו בשמירה הבאה
 window.addEventListener('storage', (e) => {
   if (e.key !== KEY || !e.newValue) return;
-  try { const parsed = JSON.parse(e.newValue); clearTimeout(saveTimer); state = merge(defaults(), parsed); subs.forEach((f) => f(state)); window.dispatchEvent(new Event('hashchange')); }
+  // 1.5.29: העמוד שבו נמצאת הלשונית השנייה (ui.lastRoute) לא מועתק לכאן — אחרת שתי הלשוניות שולחות שמירות זו לזו בלי סוף
+  // ומציגות מחדש את העמוד, וטפסים נמחקים. אם חוץ ממנו שום דבר לא השתנה, לא מציגים מחדש בכלל.
+  try {
+    const parsed = JSON.parse(e.newValue);
+    const next = merge(defaults(), parsed); next.ui.lastRoute = state.ui.lastRoute;
+    if (JSON.stringify(next) === JSON.stringify(state)) return;
+    clearTimeout(saveTimer); state = next; subs.forEach((f) => f(state)); window.dispatchEvent(new Event('hashchange'));
+  }
   catch { /* ערך לא תקין מלשונית אחרת — מתעלמים */ }
 });

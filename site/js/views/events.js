@@ -23,9 +23,11 @@ export async function mount(root, _p, signal) {
   let list = [];
   const load = async () => {
     try {
-      const ws = await api.select('workshops', { select: 'id,title,description,location,starts_at,duration_min,capacity,status', status: 'in.(published,cancelled)', starts_at: `gte.${new Date().toISOString()}`, order: 'starts_at.asc' });
+      // 1.5.29: רשימת הסדנאות והמקומות ציבוריות — נטענות בלי החיבור האישי, כדי שחיבור שפג לא יסתיר אותן
+      const pub = { auth: false, signal };
+      const ws = await api.select('workshops', { select: 'id,title,description,location,starts_at,duration_min,capacity,status', status: 'in.(published,cancelled)', starts_at: `gte.${new Date().toISOString()}`, order: 'starts_at.asc' }, pub);
       const [seats, mine] = await Promise.all([
-        ws.length ? api.rpc('workshop_seats', { p_ids: ws.map((w) => w.id) }) : [],
+        ws.length ? api.rpc('workshop_seats', { p_ids: ws.map((w) => w.id) }, pub) : [],
         api.isLoggedIn() ? api.select('workshop_bookings', { select: 'workshop_id,status', status: 'neq.cancelled' }).catch(() => []) : []
       ]);
       if (signal.aborted) return;

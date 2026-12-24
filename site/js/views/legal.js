@@ -41,7 +41,7 @@ export async function mountPage(root, params, signal) {
   const box = root.querySelector('#cpView'); if (!box) return;
   const slug = params[0] || '';
   try {
-    const rows = /^[a-z0-9][a-z0-9-]{0,59}$/.test(slug) ? await api.select('content_pages', { slug: `eq.${slug}`, published: 'is.true' }) : [];
+    const rows = /^[a-z0-9][a-z0-9-]{0,59}$/.test(slug) ? await api.select('content_pages', { slug: `eq.${slug}`, published: 'is.true' }, { auth: false, signal }) /* 1.5.29: עמוד ציבורי */ : [];
     if (signal.aborted) return;
     if (!rows.length) { box.innerHTML = `<h1>העמוד לא נמצא</h1><p><a href="#/">לדף הבית</a></p>`; return; }
     const p = rows[0];

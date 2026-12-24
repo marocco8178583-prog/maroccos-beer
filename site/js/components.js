@@ -4,6 +4,7 @@ import { D, STYLE, measurements, ogOf, abv, stability, STAB_BADGE, qtyUnverified
 import { t } from './i18n.js';
 import { get } from './store.js';
 import { abvCell, safeAbv, risingReadings, ABV_MSG } from './features/abv-safe.js';
+import { getURL } from './photodb.js';
 
 export const typeBadge = (r) => `<span class="badge ${r.type}">${r.type === 'beer' ? '🍺 ' + t('beer') : '🍏 ' + t('cider')}</span>`;
 export const unv = (txt = t('unverified')) => `<span class="unverified">${esc(txt)}</span>`;
@@ -83,10 +84,13 @@ export function galleryHTML(list, { empty = 'אין תמונות משויכות.
   return `<div class="gallery">${list.map((p) => `<figure><img ${p.src ? `src="${p.src}" ` : ''}alt="${esc(p.alt)}" loading="lazy" data-zoom="${p.id || ''}"${p.upload ? ` data-upload="${p.upload}"` : ''}><figcaption>${esc(p.alt)}</figcaption></figure>`).join('')}</div>
     <p class="src-note">תמונות מתוך צילומי מסך של תיעוד ביתי — לא צילומי מוצר.</p>`;
 }
-document.addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
   const im = e.target.closest('img[data-zoom]'); if (!im) return;
   const p = im.dataset.zoom ? photo(im.dataset.zoom) : null;
-  openDialog(`<img src="${im.src}" alt="${esc(im.alt)}"><p>${esc(im.alt)}${p ? ` · <a href="${p.orig}" target="_blank" rel="noopener" style="color:#f4d77a">צילום המסך המקורי</a>` : ''}</p>`, { cls: 'lightbox', label: im.alt });
+  // 1.5.29: תמונה שהועלתה במכשיר — כתובת ה-blob של התמונה הקטנה כבר בוטלה, לכן יוצרים חדשה להגדלה
+  let src = im.src;
+  if (im.dataset.upload && src.startsWith('blob:')) { const u = await getURL(im.dataset.upload); if (u) src = u; }
+  openDialog(`<img src="${src}" alt="${esc(im.alt)}"><p>${esc(im.alt)}${p ? ` · <a href="${p.orig}" target="_blank" rel="noopener" style="color:#f4d77a">צילום המסך המקורי</a>` : ''}</p>`, { cls: 'lightbox', label: im.alt });
 });
 
 export const SAFETY = [

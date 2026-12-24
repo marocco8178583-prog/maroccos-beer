@@ -54,9 +54,11 @@ export function mount(root, [tab = 'abv'], signal) {
   root.addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) location.hash = '#/tools/' + b.dataset.tab; }, { signal });
   if (tab === 'abv') {
     const calc = () => {
-      const og = parseFloat($('#og').value), fg = parseFloat($('#fg').value), st = $('#stable').checked;
+      // 1.5.29: גם כתיב "נקודות" (1050 במקום 1.050) מתקבל ומומר
+      const pts = (v) => (v >= 980 && v < 1200 ? v / 1000 : v);
+      const og = pts(parseFloat($('#og').value)), fg = pts(parseFloat($('#fg').value)), st = $('#stable').checked;
       const out = $('#abvOut');
-      if (!(og > 0.98 && fg > 0.98)) { out.innerHTML = '<p class="alert warn">הזינו ערכים תקינים (לדוגמה 1.050).</p>'; return; }
+      if (!(og > 0.98 && og < 1.2 && fg > 0.98 && fg < 1.2)) { out.innerHTML = '<p class="alert warn">הזינו ערכים תקינים (לדוגמה 1.050).</p>'; return; }
       if (fg > og) { out.innerHTML = '<p class="alert warn">ה-FG גבוה מה-OG — בדקו את המדידות.</p>'; return; }
       out.innerHTML = `<div class="kpis"><div class="kpi"><b>≈ ${abv(og, fg).toFixed(2)}%</b><span>${st ? 'אלכוהול משוער (FG יציב)' : 'הערכת ביניים — FG לא הוכח כסופי'}</span></div></div>`;
     };

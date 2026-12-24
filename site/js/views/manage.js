@@ -92,7 +92,8 @@ async function workshops(body, signal) {
           <p class="small muted">המידע האישי של הנרשמים מיועד לתיאום הסדנה בלבד.</p></section>`;
         box.querySelector('#attH').focus();
         box.querySelector('#attCsv')?.addEventListener('click', () => {
-          const cell = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/^[=+\-@]/, "'$&")}"`;
+          // 1.5.29: מספר טלפון (‎+972…) נשאר כמו שהוא; נוסחה (= + - @, טאב, ירידת שורה בהתחלה) מנוטרלת
+          const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !/^\+?[\d\s()-]{6,}$/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
           const csv = '﻿' + [['שם', 'אימייל', 'טלפון', 'סטטוס', 'נרשם'], ...rows.map((r) => [r.display_name, r.email, r.phone, st[r.status], r.created_at])].map((r) => r.map(cell).join(',')).join('\n');
           download(`attendees-${w.starts_at.slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8');
         });
