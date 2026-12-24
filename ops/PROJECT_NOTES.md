@@ -19,6 +19,7 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
+- **In repo, waiting for upload:** 1.5.32 (24.12.2026): cherry-cider priming 7 g sugar per litre.
 - 1.5.31 (24.12.2026, live, deploy 6b2cd049 via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; IPA numbers checked on the live site): american-ipa FG 1.0098 on 15.12 → 3.96% before priming; priming 7 g sugar per litre.
 - 1.5.30 (24.12.2026, was live, deploy 6b2ccf54 via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; service worker active): personal reads of workshop_bookings and brew_logs (account bookings and data export, journal cloud list and import checks, events "you're registered") filter by `user_id` via `api.mine()`. Verified: the `user_id` column exists in both tables, and anon cannot read them. Events, shop and next-workshop were checked against the live Supabase: no errors, and no published workshops, products or content pages yet.
 - 1.5.29 (24.12.2026, was live, deploy 6b2ccba9 via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; fixes checked on the live site): 8 bugs from the 24.12 deep review — two tabs no longer ping-pong saves and wipe forms (storage handler keeps own ui.lastRoute and skips no-op re-renders; route() saves lastRoute only when changed); skip link focuses #app instead of routing to 'not found'; mobile menu closes on Esc/outside click; focus restored by id on same-page re-render; ABV calculator accepts points (1050) and rejects >1.2; JSON-backup photo restore decodes data: URLs without fetch (CSP); uploaded-photo zoom gets a fresh blob URL; events list/seats and content pages read with auth:false so a dead session doesn't hide them; CSV keeps +972 phones, neutralizes tab/CR.
@@ -53,7 +54,7 @@
   - The label says 6.6% while the kit says ~8%.
   - Bottled 15.12 (63 bottles). FG 1.0098 on 15.12 (owner's correction on 24.12 of the earlier '1.098' typo) → ~3.96% before priming. Priming: 7 g sugar per litre (owner, 24.12).
 - cherry-cider (bottled 14.12, 58 bottles, FG 1.012):
-  - Priming sugar amount not given yet.
+  - Priming: 7 g sugar per litre (owner, 24.12).
   - Measured ABV 7.61% (before priming) vs 9.2% on the label (INFO in lineup.js).
 - The brew-day photos IPA_20261201_1 and IPA_20261201_2 were lost with the 1.5.7 zip. They can be added again if the owner sends them.
 - The owner's folder: the file `תוויות/American_IPA_Back.png` actually contains the Amber Ale back label. The site's label is fine.
