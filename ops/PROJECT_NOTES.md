@@ -19,7 +19,8 @@
 - If Netlify is ever linked to the repo, set the base/publish directory to `site`. The daily check's commits end with `[skip netlify]`.
 
 ## Versions
-- 1.5.28 (24.12.2026, live, deploy 6b2cc2af via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; checked on the live site): lineup cards of bottled batches whose last measurement was not on bottling_date say "(בוקבק ב-D.M)" instead of "(הערכת ביניים)" (amber, bavarian-wheat, belgian-blond, apple-cider draft). `measuredAbv()` returns `bottled`. Found by the 23.12 daily check.
+- 1.5.29 (24.12.2026, live, deploy 6b2ccba9 via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; fixes checked on the live site): 8 bugs from the 24.12 deep review — two tabs no longer ping-pong saves and wipe forms (storage handler keeps own ui.lastRoute and skips no-op re-renders; route() saves lastRoute only when changed); skip link focuses #app instead of routing to 'not found'; mobile menu closes on Esc/outside click; focus restored by id on same-page re-render; ABV calculator accepts points (1050) and rejects >1.2; JSON-backup photo restore decodes data: URLs without fetch (CSP); uploaded-photo zoom gets a fresh blob URL; events list/seats and content pages read with auth:false so a dead session doesn't hide them; CSV keeps +972 phones, neutralizes tab/CR. Not done: client-side user filter on bookings (schema not in repo; depends on RLS).
+- 1.5.28 (24.12.2026, was live, deploy 6b2cc2af via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; checked on the live site): lineup cards of bottled batches whose last measurement was not on bottling_date say "(בוקבק ב-D.M)" instead of "(הערכת ביניים)" (amber, bavarian-wheat, belgian-blond, apple-cider draft). `measuredAbv()` returns `bottled`. Found by the 23.12 daily check.
 - 1.5.27 (21.12.2026, was live, deploy 6b28f953 via Claude's direct deploy; all 120 SHELL files return 200 and match the repo; checked on the live site): lineup cards say "(נמדד בביקבוק)" instead of "(הערכת ביניים)" when the last measurement was taken on bottling_date (now: cherry-cider). `measuredAbv()` returns `atBottling`.
 - 1.5.26 (20.12.2026, was live, deploy 6b27e0a9 via Claude's direct deploy): bottle counter under "הבירות שלנו" on the home page (sum of `bottles` in recipes.json).
 - 1.5.25 (15.12.2026, live, deploy 6b215203 via Claude's direct deploy): american-ipa bottled 15.12 — 63 bottles. No FG reading or priming amount given, so no ABV.
@@ -61,6 +62,7 @@
 - double-neipa has labels (in the carousel) but no recipe yet.
 
 ## Already fixed or ruled out (do not report again)
+- 24.12 (1.5.29): two-tab form wipe, skip link, ABV points, JSON photo restore, upload zoom, dead session on events, mobile menu Esc, CSV phones — fixed.
 - 27.11: the "bug" in restoring a backup turned out not to exist.
 - 29.11: "כ-0 שעות" on the event card is not a bug. The schema sets duration_min NOT NULL DEFAULT 180, CHECK 30–720.
 - Calculator showing "הזינו" above 60 participants: fixed in 1.5.8.
